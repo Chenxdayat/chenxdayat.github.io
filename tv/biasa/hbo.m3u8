@@ -1,9 +1,7 @@
-#EXTINF:-1 tvg-id="HBOFamily"
+#EXTINF:-1
 #EXT-X-VERSION:3
 #EXT-X-TARGETDURATION:2
 #EXT-X-MEDIA-SEQUENCE:1
 #EXTVLCOPT:network-caching=300
 #EXTVLCOPT:http-reconnect=true
-http://tv.cloudcdn.me/live.ts?channelId=93779&uid=10223&deviceMac=00:1A:79:07:07:43
-https://xcpro.biz.id:443/play/dYV3B3XWN54ZV-b1bZJcnhsDDLoK-u_CBVwGp6kuYFg
-http://013tv.com:8080/F12744/346751ce/197055
+http://stream.mcquack.net/130/index.m3u8
