@@ -96,13 +96,13 @@
       "api": ""
     },
     {
-      "id": "antv",
-      "name": "ANTV",
+      "id": "rcti",
+      "name": "RCTI",
       "category": "nasional",
-      "type": "mpd",
+      "type": "embed",
       "status": "active",
-      "logo": "https://bit.ly/44WdZOj",
-      "link": "https://cdnbal1.indihometv.com/atm/DASH/sctv/sctv-avc1_2500000=7-3277707030000000.mpd",
+      "logo": "https://bit.ly/3TdCynp",
+      "link": "https://chenxdayatv.blogspot.com/p/rcti.html",
       "api": ""
     }
   ]
