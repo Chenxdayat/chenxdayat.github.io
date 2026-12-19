@@ -4,20 +4,20 @@
       "league": "LA LIGA",
       "team1": "Valencia",
       "team2": "Espanyol",
-      "logo1": "https://flashscore.com",
-      "logo2": "https://flashscore.com",
+      "logo1": "https://static.flashscore.com/res/image/data/Ioshoye5-MHrRLNUo.png",
+      "logo2": "https://static.flashscore.com/res/image/data/SObn7xDr-Msjm1Bq4.png",
       "keterangan": "",
       "date": "22.15 | 19 Desember 2026",
       "channels": [
         {
           "label": "⚽ TV 1",
           "type": "embed",
-          "url": "https://chenxdayat.web.id"
+          "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv18&time=2026-12-19T22:10:00&end=2026-12-20T00:20:00"
         },
         {
           "label": "⚽ TV 2",
           "type": "embed",
-          "url": "https://chenxdayat.web.id"
+          "url": "https://www.chenxdayat.web.id/p/player1.html?ch=ch22&time=2026-12-19T22:10:00&end=2026-12-20T00:20:00"
         }
       ]
     },
@@ -76,23 +76,23 @@
   ],
   "TV": [
     {
-      "id": "beins",
-      "name": "BEINS N",
+      "id": "indosiar",
+      "name": "INDOSIAR",
       "category": "sports",
       "type": "embed",
       "status": "active",
-      "logo": "https://wikimedia.org",
-      "link": "https://blogspot.com",
+      "logo": "https://bit.ly/4fFovyq",
+      "link": "https://chenxdayatv.blogspot.com/p/indosiar.html",
       "api": ""
     },
     {
       "id": "sctv",
       "name": "SCTV",
       "category": "nasional",
-      "type": "m3u8",
+      "type": "embed",
       "status": "active",
-      "logo": "https://wikimedia.org",
-      "link": "https://link-stream-sctv.m3u8",
+      "logo": "https://bit.ly/44WdZOj",
+      "link": "https://chenxdayatv.blogspot.com/p/sctv.html",
       "api": ""
     }
   ]
