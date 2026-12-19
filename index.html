@@ -1242,47 +1242,59 @@
     }
 
     // =========================================================
-    // 4. RENDER TV BIASA, TEMA, DAN MUAT DATA GITHUB
+    // 4. RENDER TV BIASA, TEMA, DAN MUAT DATA GITHUB & BLOG
     // =========================================================
-    function renderTvBiasa(tvList) {
+        function renderTvBiasa(tvList) {
       const activeTv = tvList.filter(ch => !ch.status || ch.status.toLowerCase() === "active");
-      const subCats = ["Semua", ...new Set(activeTv.map(ch => (ch.category || ch.kategori || "Umum").trim()))];
+      const hasCategories = activeTv.some(ch => ch.category || ch.kategori);
 
       contentEl.innerHTML = "";
-      const subBar = document.createElement('div');
-      subBar.className = 'tv-subtabs';
-      subCats.forEach(sc => {
-        const b = document.createElement('button');
-        b.className = 'tv-subtab-btn' + (sc.toLowerCase() === selectedTvSubCat.toLowerCase() ? ' active' : '');
-        b.textContent = sc;
-        b.onclick = () => {
-          selectedTvSubCat = sc;
-          renderTvBiasa(tvList);
-        };
-        subBar.appendChild(b);
-      });
-      contentEl.appendChild(subBar);
+
+      // Tampilkan sub-kategori hanya jika JSON memiliki field category
+      if (hasCategories) {
+        const subCats = ["Semua", ...new Set(activeTv.map(ch => (ch.category || ch.kategori || "Umum").trim()))];
+        const subBar = document.createElement('div');
+        subBar.className = 'tv-subtabs';
+        subCats.forEach(sc => {
+          const b = document.createElement('button');
+          b.className = 'tv-subtab-btn' + (sc.toLowerCase() === selectedTvSubCat.toLowerCase() ? ' active' : '');
+          b.textContent = sc;
+          b.onclick = () => {
+            selectedTvSubCat = sc;
+            renderTvBiasa(tvList);
+          };
+          subBar.appendChild(b);
+        });
+        contentEl.appendChild(subBar);
+      }
 
       const grid = document.createElement('div');
       grid.className = 'channel-grid';
-      const filteredTv = selectedTvSubCat === "Semua"
+      const filteredTv = (!hasCategories || selectedTvSubCat === "Semua")
         ? activeTv
         : activeTv.filter(ch => (ch.category || ch.kategori || "Umum").toLowerCase() === selectedTvSubCat.toLowerCase());
 
       filteredTv.forEach((ch, idx) => {
-        const name = ch.name || ch.nama || "TV";
+        const urlStr = ch.url || ch.link || "";
+        // Jika tidak ada field name/nama, ambil nama file dari URL (misal: transtv.html -> TRANSTV)
+        const slugName = urlStr.split('/').pop().replace(/\.html.*/i, '').replace(/[-_]/g, ' ').toUpperCase();
+        const displayName = ch.name || ch.nama || slugName || `TV ${idx + 1}`;
         const key = "tv_" + (ch.id || idx);
+
         const card = document.createElement('div');
         card.className = 'tv-card' + (key === currentPlayingKey ? ' active' : '');
         card.dataset.key = key;
 
-        const init = name.substring(0, 3).toUpperCase();
+        const init = displayName.substring(0, 3).toUpperCase();
         const imgHtml = ch.logo
-          ? `<img src="${ch.logo}" onerror="this.outerHTML='<div class=\\'tv-initials\\'>${init}</div>'">`
+          ? `<img src="${ch.logo}" alt="${displayName}" onerror="this.outerHTML='<div class=\\'tv-initials\\'>${init}</div>'">`
           : `<div class="tv-initials">${init}</div>`;
 
-        card.innerHTML = `${imgHtml}<span>${name}</span>`;
-        card.onclick = () => playStream(ch, name, key);
+        // Jika di JSON blog hanya ada logo tanpa nama, tampilkan logo bersih saja seperti di blog
+        const labelHtml = (ch.name || ch.nama) ? `<span>${displayName}</span>` : "";
+
+        card.innerHTML = `${imgHtml}${labelHtml}`;
+        card.onclick = () => playStream(ch, displayName, key);
         grid.appendChild(card);
       });
 
@@ -1297,9 +1309,48 @@
     if (localStorage.getItem('chenxtv_theme') === 'dark') {
       document.body.classList.add('dark-mode');
     }
+    
+        // Mengubah format JSON Blog (Objek per Liga & TV tanpa nama) agar kompatibel 100%
+    function normalizeJsonFormat(raw) {
+      if (Array.isArray(raw)) return { "TV BIASA": raw };
+      if (!raw || typeof raw !== "object") return {};
 
-        function processAndRenderJson(json) {
-      rawJsonData = Array.isArray(json) ? { TV: json } : json;
+      const normalized = {};
+
+      Object.keys(raw).forEach(key => {
+        const val = raw[key];
+        const upKey = key.toUpperCase();
+
+        // Biarkan CONFIG tetap objek
+        if (upKey === "CONFIG") {
+          normalized.CONFIG = val;
+          return;
+        }
+
+        // Jika key olahraga (misal "BOLA") berbentuk objek per liga: { "LALIGA 🏆": [ ... ] }
+        if (val && typeof val === "object" && !Array.isArray(val)) {
+          const flatMatches = [];
+          Object.keys(val).forEach(leagueKey => {
+            if (Array.isArray(val[leagueKey])) {
+              val[leagueKey].forEach(matchItem => {
+                flatMatches.push({
+                  ...matchItem,
+                  league: matchItem.league || leagueKey.replace(/🏆/g, '').trim()
+                });
+              });
+            }
+          });
+          normalized[upKey] = flatMatches;
+        } else {
+          normalized[upKey] = val;
+        }
+      });
+
+      return normalized;
+    }
+
+    function processAndRenderJson(json) {
+      rawJsonData = normalizeJsonFormat(json);
       if (rawJsonData.CONFIG) {
         applyRemoteConfig(rawJsonData.CONFIG);
       }
