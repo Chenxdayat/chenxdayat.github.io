@@ -4,8 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>ChenxTV Stream</title>
-  <script src="https://jsdelivr.net"></script>
-  <script src="https://cloudflare.com"></script>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -111,7 +109,7 @@
     /* 2. KONTEN UTAMA (PERSIS BLOG CHENXTV) */
     .main-container {
       max-width: 600px;
-      margin: 0px auto 30px auto;
+      margin: 10px auto 30px auto;
       padding: 0 12px;
     }
 
@@ -898,6 +896,18 @@
       if (shakaInstance) { await shakaInstance.destroy(); shakaInstance = null; }
     }
 
+        // Helper memuat library HLS / Shaka hanya saat dibutuhkan (agar buka aplikasi 0 detik)
+    function loadScriptOnce(src) {
+      return new Promise((resolve, reject) => {
+        if (document.querySelector(`script[src="${src}"]`)) return resolve();
+        const s = document.createElement('script');
+        s.src = src;
+        s.onload = resolve;
+        s.onerror = reject;
+        document.body.appendChild(s);
+      });
+    }
+
     async function playStream(item, title, key) {
       await resetPlayers();
       currentPlayingKey = key;
@@ -926,28 +936,44 @@
 
       titleEl.textContent = "▶️ " + title;
 
+      // 1. MPD / DASH (Muat Shaka Player hanya jika dipakai)
       if (type === "mpd" || type === "dash" || url.includes('.mpd')) {
         videoEl.classList.add('active-player');
-        shaka.polyfill.installAll();
-        shakaInstance = new shaka.Player(videoEl);
-        if (keyId && drmKey) {
-          shakaInstance.configure({
-            drm: { clearKeys: { [keyId.replace(/-/g, '').trim()]: drmKey.replace(/-/g, '').trim() } }
-          });
-        }
-        try { await shakaInstance.load(url); videoEl.play(); } catch (e) {}
-      } else if (type === "m3u8" || type === "hls" || url.includes('.m3u8')) {
-        videoEl.classList.add('active-player');
-        if (Hls.isSupported()) {
-          hlsInstance = new Hls();
-          hlsInstance.loadSource(url);
-          hlsInstance.attachMedia(videoEl);
-          hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => videoEl.play());
-        } else if (videoEl.canPlayType('application/vnd.apple.mpegurl')) {
-          videoEl.src = url;
+        try {
+          await loadScriptOnce("https://cloudflare.com");
+          shaka.polyfill.installAll();
+          shakaInstance = new shaka.Player(videoEl);
+          if (keyId && drmKey) {
+            shakaInstance.configure({
+              drm: { clearKeys: { [keyId.replace(/-/g, '').trim()]: drmKey.replace(/-/g, '').trim() } }
+            });
+          }
+          await shakaInstance.load(url);
           videoEl.play();
+        } catch (e) {
+          titleEl.textContent = "⚠️ Gagal memutar MPD: " + title;
         }
-      } else {
+      }
+      // 2. M3U8 / HLS (Muat HLS.js hanya jika dipakai)
+      else if (type === "m3u8" || type === "hls" || url.includes('.m3u8')) {
+        videoEl.classList.add('active-player');
+        try {
+          await loadScriptOnce("https://jsdelivr.net");
+          if (window.Hls && Hls.isSupported()) {
+            hlsInstance = new Hls();
+            hlsInstance.loadSource(url);
+            hlsInstance.attachMedia(videoEl);
+            hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => videoEl.play());
+          } else if (videoEl.canPlayType('application/vnd.apple.mpegurl')) {
+            videoEl.src = url;
+            videoEl.play();
+          }
+        } catch (e) {
+          titleEl.textContent = "⚠️ Gagal memutar M3U8: " + title;
+        }
+      }
+      // 3. Embed / Iframe (Langsung jalan tanpa tunggu library apa pun)
+      else {
         iframeEl.classList.add('active-player');
         iframeEl.src = url;
       }
@@ -1258,36 +1284,50 @@
       document.body.classList.add('dark-mode');
     }
 
-    function loadAllData() {
-      mainTabsEl.innerHTML = "";
-      leagueBoxEl.style.display = "none";
-      contentEl.innerHTML = '<div class="empty-msg">Memuat data dari GitHub...</div>';
+        function processAndRenderJson(json) {
+      rawJsonData = Array.isArray(json) ? { TV: json } : json;
+      if (rawJsonData.CONFIG) {
+        applyRemoteConfig(rawJsonData.CONFIG);
+      }
+      renderMainTabs();
+      renderActiveTabContent();
+    }
 
-      fetch(GITHUB_JSON_URL + "?t=" + Date.now())
+    function loadAllData() {
+      // 1. Tampilkan data cache dari HP secara INSTAN (0 detik) jika sudah pernah dibuka
+      const cachedText = localStorage.getItem('chenxtv_json_cache');
+      if (cachedText) {
+        try {
+          processAndRenderJson(JSON.parse(cachedText));
+        } catch (e) {}
+      } else {
+        contentEl.innerHTML = '<div class="empty-msg">Memuat jadwal & saluran...</div>';
+      }
+
+      // 2. Ambil data terbaru dari GitHub dengan batas waktu maksimal 8 detik
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 8000);
+
+      fetch(GITHUB_JSON_URL + "?t=" + Date.now(), { signal: controller.signal })
         .then(res => {
+          clearTimeout(timeoutId);
           if (!res.ok) throw new Error("HTTP " + res.status);
           return res.text();
         })
         .then(text => {
-          try {
-            rawJsonData = JSON.parse(text);
-          } catch (e) {
-            throw new Error("Format JSON salah ketik: " + e.message);
-          }
-
-          if (Array.isArray(rawJsonData)) {
-            rawJsonData = { TV: rawJsonData };
-          }
-
-          if (rawJsonData.CONFIG) {
-            applyRemoteConfig(rawJsonData.CONFIG);
-          }
-
-          renderMainTabs();
-          renderActiveTabContent();
+          const parsed = JSON.parse(text);
+          localStorage.setItem('chenxtv_json_cache', text);
+          processAndRenderJson(parsed);
         })
         .catch(err => {
-          contentEl.innerHTML = `<div class="empty-msg">⚠️ ${err.message}</div>`;
+          clearTimeout(timeoutId);
+          // Jika cache sudah tampil, abaikan error jaringan agar layar tetap isi
+          if (!cachedText) {
+            const msg = err.name === 'AbortError'
+              ? 'Koneksi ke GitHub lambat (Timeout). Tekan Refresh.'
+              : err.message;
+            contentEl.innerHTML = `<div class="empty-msg">⚠️ ${msg}</div>`;
+          }
         });
     }
 
