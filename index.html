@@ -1,172 +1,1308 @@
 <!DOCTYPE html>
+<html lang="id">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="">
-    <meta name="author" content="">
-    <link rel="icon" href="../../../../favicon.ico">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ChenxTV Stream</title>
+  <script src="https://jsdelivr.net"></script>
+  <script src="https://cloudflare.com"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f8fafc;
+      font-family: Arial, sans-serif;
+      color: #0f172a;
+    }
 
-    <title>CHENX DAYAT</title>
+    /* 1. STICKY PLAYER AREA */
+    .player-sticky-area {
+      position: sticky;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 9999;
+      background: rgba(248, 250, 252, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 8px 10px 6px 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
 
-    <!-- Bootstrap core CSS -->
-    <link href="../../css/editor.css" rel="stylesheet">
+    .tv-frame-container {
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      background-color: #000;
+      background-image: url('https://bit.ly/3T0HcVy');
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
 
-    <!-- Custom styles for this template -->
-    <link href="narrow-jumbotron.css" rel="stylesheet">
-  </head>
+    .tv-frame-container video,
+    .tv-frame-container iframe {
+      width: 100% !important;
+      height: 100% !important;
+      border: none;
+      display: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      background: transparent;
+    }
 
-  <body>
+    .tv-frame-container .active-player { display: block; }
 
-     <!-- /container -->
-      <div class="ws">
-<div class="tanggal">
-<script>
-var months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
-var myDays = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jum&#39;at', 'Sabtu'];
-var date = new Date();
-var day = date.getDate();
-var month = date.getMonth();
-var thisDay = date.getDay(),
-    thisDay = myDays[thisDay];
-var yy = date.getYear();
-var year = (yy < 1000) ? yy + 1900 : yy;
+    .now-playing-bar {
+      max-width: 600px;
+      margin: 6px auto 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: bold;
+      color: #1e293b;
+      gap: 8px;
+    }
 
-document.write(thisDay + ', ' + day + ' ' + months[month] + ' ' + year);
-</script>
-</div>
-<style>
-.ws {
-    padding: 0;
-    position: relative;
-    width: 320px;
-}
+    .now-playing-bar span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-.ws a {
-  text-decoration: none;
-}
-.ws .MPwidget {
-    width: 100%;
-    background: rgba(250, 250, 250, 0);
-    margin: 10px 0;
-    box-shadow: 0 0 0 rgba(250, 250, 250, 0);
-}
+    .btn-refresh {
+      background: #0f172a;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
 
-.ws .MPheader {
-    background: rgba(250, 250, 250, 0);
-    padding: 0;
-    min-height: 30px;
-    margin: 0 0 30px;
-}
+    /* FULLSCREEN LANDSCAPE */
+    @media (max-width: 991px) and (orientation: landscape) {
+      .player-sticky-area { padding: 0; }
+      .tv-frame-container {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        max-width: 100vw !important;
+        max-height: 100vh !important;
+        aspect-ratio: auto !important;
+        border-radius: 0 !important;
+        z-index: 9999999 !important;
+      }
+      body { overflow: hidden !important; }
+    }
 
-.ws .MPheader .logo {
-    display: none;
-}
+    /* 2. KONTEN UTAMA (PERSIS BLOG CHENXTV) */
+    .main-container {
+      max-width: 600px;
+      margin: 10px auto 30px auto;
+      padding: 0 12px;
+    }
 
-.ws .MPheader .title{
-    padding: 10px;
-    height: 30px;
-    line-height: 30px;
-    font-size: 16px;
-}
+    /* Bar Jam Digital + Running Text */
+    .ticker-bar {
+      display: flex;
+      align-items: center;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
 
-.ws .MPwidget .title a,
-.ws .tanggal {
-    color: #000;
-    font-family: 'Roboto', 'Open Sans', sans-serif;
-    font-weight: bold;
-    font-style: normal;
-    pointer-events: none;
-}
-.ws .tanggal {
-    position: absolute;
-    left: 10px;
-    top: 40px;
-    z-index: 20;
-    color: #dd3333;
-    float: left;
-    height: 20px;
-    line-height: 20px;
-    font-size: 16px;
-}
-.ws .MPtimetable tr:first-child {
-    display: none;
-}
+    .live-clock {
+      background: #0f172a;
+      color: #fff;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 8px 10px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
 
-.ws .MPtimetable tr {
-    display: inline-table;
-    width: 100%;
-    position: relative;
-}
+    .ticker-text {
+      flex: 1;
+      font-size: 11px;
+      font-weight: bold;
+      color: #1e293b;
+      padding: 0 8px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
 
-.ws .MPtimetable td {
-    position: relative;
-    display: table-cell;
-    width: 50%;
-    padding: 5px;
-    text-align: left;
-    font-size: 14px;
-    height: 20px;
-    line-height: 20px;
-    background: rgba(250, 250, 250, 0);
-    text-transform: uppercase;
-    color: rgba(0, 0, 0, 0);
-}
+    /* Tab Utama: BOLA, VOLI/BASKET, SPORTS, TV BIASA */
+    .main-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .main-tabs::-webkit-scrollbar { display: none; }
 
-.ws .MPtimetable tr td:before {
-    font-size: 16px;
-    text-align: left;
-    position: absolute;
-    top: 0;
-    left: 10px;
-    right: 0;
-    color: #000;
-    height: 30px;
-    line-height: 30px;
-}
+    .main-tab-btn {
+      background: #fff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 11px;
+      font-weight: bold;
+      text-transform: uppercase;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
 
-.ws .MPtimetable tr:nth-child(2) td:nth-child(1):before {
-    content: "SUBUH";
-}
+    .main-tab-btn.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
 
-.ws .MPtimetable tr:nth-child(3) td:nth-child(1):before {
-    content: "TERBIT";
-}
+    /* Dropdown Filter Liga (SEMUA LAGA) */
+    .league-filter-box {
+      margin-bottom: 12px;
+    }
 
-.ws .MPtimetable tr:nth-child(4) td:nth-child(1):before {
-    content: "DZUHUR";
-}
+    .league-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background-color: #fff;
+      font-size: 12px;
+      font-weight: bold;
+      color: #0f172a;
+      text-transform: uppercase;
+      outline: none;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
 
-.ws .MPtimetable tr:nth-child(5) td:nth-child(1):before {
-    content: "ASHAR";
-}
+    /* Header Liga Gelap (LALIGA 🏆) */
+    .league-banner {
+      background: #0f172a;
+      color: #fff;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      border-radius: 8px;
+      margin: 14px 0 10px 0;
+      letter-spacing: 0.4px;
+    }
 
-.ws .MPtimetable tr:nth-child(6) td:nth-child(1):before {
-    content: "MAGHRIB";
-}
+    /* Kartu Pertandingan Putih Bersih */
+    .match-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    }
 
-.ws .MPtimetable tr:nth-child(7) td:nth-child(1):before {
-    content: "ISYA";
-}
-.ws .MPtimetable td:nth-child(1) {
-    border-right: 1px solid #dedede
-}
-.ws .MPtimetable td:nth-child(2) {
-    color: #7bae91;
-    text-align: right;
-    padding-right: 10px;
-}
+    .match-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
 
-.ws .MPtimetable tr:nth-child(2n) {
-    background-color: #f7f7f7;
-}
+    .match-datetime {
+      color: #dc2626;
+      font-size: 11px;
+      font-weight: bold;
+    }
 
-.ws .MPfooter {
-    display: none;
-}
-</style>
-<script src="https://www.muslimpro.com/muslimprowidget.js?cityid=1650077&amp;language=id&amp;timeformat=24" async=""></script>
-</div>
+    /* Lencana Status Kanan Atas (SELESAI, LIVE, COUNTDOWN) */
+    .badge-status {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: bold;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .badge-selesai {
+      background: #fee2e2;
+      color: #dc2626;
+    }
+
+    .badge-live {
+      background: #dcfce7;
+      color: #16a34a;
+      animation: pulseLive 1.4s infinite;
+    }
+
+    .badge-countdown {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Baris Tim Kiri - Kanan */
+    .match-teams {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 6px 0 12px 0;
+    }
+
+    .team-logo {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .match-versus-text {
+      font-size: 13px;
+      font-weight: bold;
+      color: #0f172a;
+      text-align: center;
+    }
+
+    .match-note {
+      text-align: center;
+      font-size: 10px;
+      color: #dc2626;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    /* Tombol Server Channel (⚽ TV 1, ⚽ TV 2) */
+    .match-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .srv-btn {
+      background: #0f172a;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 11px;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .srv-btn:hover,
+    .srv-btn.active {
+      background: #ff4500;
+      color: #fff;
+    }
+
+    /* Tampilan Grid TV BIASA */
+    .tv-subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    .tv-subtab-btn {
+      background: #e2e8f0;
+      color: #0f172a;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: bold;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .tv-subtab-btn.active {
+      background: #ff4500;
+      color: #fff;
+    }
+
+    .channel-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .tv-card {
+      width: 64px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .tv-card img, .tv-initials {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      object-fit: contain;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 12px;
+    }
+
+    .tv-initials {
+      background: #0f172a;
+      color: #fff;
+    }
+
+    .tv-card span {
+      display: block;
+      font-size: 10px;
+      font-weight: bold;
+      margin-top: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tv-card.active img, .tv-card.active .tv-initials {
+      border: 2px solid #ff4500;
+    }
+
+    @keyframes pulseLive {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .empty-msg {
+      text-align: center;
+      padding: 25px 10px;
+      font-size: 12px;
+      color: #64748b;
+      font-weight: bold;
+    }
+    
+        /* Beri ruang di bawah agar kartu terakhir tidak tertutup menu bawah */
+    body { padding-bottom: 75px; transition: background-color 0.25s, color 0.25s; }
+
+    /* BOTTOM NAVIGATION BAR GAYA BLOG */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 9998;
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.08);
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 7px 4px 8px 4px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .bnav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      background: none;
+      border: none;
+      padding: 0 2px;
+      cursor: pointer;
+      color: #1e293b;
+      font-family: inherit;
+    }
+
+    .bnav-item svg {
+      width: 24px;
+      height: 24px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      margin-bottom: 3px;
+    }
+
+    .bnav-item span {
+      font-size: 10px;
+      font-weight: bold;
+      line-height: 1.15;
+      text-align: center;
+    }
+
+    /* Warna biru khusus tombol Chat (WA, Telegram, Messenger) */
+    .bnav-item.chat-item { color: #1d4ed8; }
+
+    /* ================================================= */
+    /* TEMA GELAP (DARK MODE) SAAT TOMBOL TEMA DIKLIK    */
+    /* ================================================= */
+    body.dark-mode { background-color: #0f172a; color: #f8fafc; }
+    body.dark-mode .player-sticky-area { background: rgba(15, 23, 42, 0.95); border-bottom-color: #1e293b; }
+    body.dark-mode .now-playing-bar { color: #f1f5f9; }
+    body.dark-mode .btn-refresh { background: #ff4500; }
+    body.dark-mode .ticker-bar,
+    body.dark-mode .league-select,
+    body.dark-mode .match-card,
+    body.dark-mode .bottom-nav { background: #1e293b; border-color: #334155; color: #f8fafc; }
+    body.dark-mode .ticker-text,
+    body.dark-mode .match-versus-text,
+    body.dark-mode .tv-card span,
+    body.dark-mode .bnav-item { color: #f1f5f9; }
+    body.dark-mode .bnav-item.chat-item { color: #60a5fa; }
+    body.dark-mode .main-tab-btn { background: #1e293b; color: #e2e8f0; border-color: #334155; }
+    body.dark-mode .main-tab-btn.active { background: #ff4500; border-color: #ff4500; color: #fff; }
+    body.dark-mode .badge-countdown { background: #0f172a; color: #e2e8f0; border-color: #334155; }
+    body.dark-mode .srv-btn { background: #0f172a; border: 1px solid #334155; }
+    body.dark-mode .srv-btn.active { background: #ff4500; border-color: #ff4500; }
+
+    @media (max-width: 991px) and (orientation: landscape) {
+      .bottom-nav { display: none !important; }
+    }
+    
+        /* ======================================================= */
+    /* PENGATURAN JARAK RAPAT & COMPACT (ANTI RENGGANG)        */
+    /* ======================================================= */
+    .player-sticky-area {
+      padding: 6px 8px 4px 8px !important;
+    }
+
+    .now-playing-bar {
+      margin: 4px auto 0 auto !important;
+      font-size: 11px !important;
+    }
+
+    .btn-refresh {
+      padding: 3px 8px !important;
+      font-size: 10px !important;
+    }
+
+    .main-container {
+      margin: 6px auto 20px auto !important;
+      padding: 0 8px !important;
+    }
+
+    /* Rapatkan jarak bar jam, tab utama, dan dropdown liga */
+    .ticker-bar {
+      margin-bottom: 6px !important;
+    }
+    .live-clock {
+      padding: 6px 8px !important;
+      font-size: 10px !important;
+    }
+
+    .main-tabs {
+      gap: 4px !important;
+      margin-bottom: 6px !important;
+    }
+    .main-tab-btn {
+      padding: 6px 10px !important;
+      font-size: 10px !important;
+    }
+
+    .league-filter-box {
+      margin-bottom: 8px !important;
+    }
+    .league-select {
+      padding: 7px 10px !important;
+      font-size: 11px !important;
+    }
+
+    /* Rapatkan header liga & kartu pertandingan */
+    .league-banner {
+      margin: 6px 0 4px 0 !important;
+      padding: 6px 10px !important;
+      font-size: 11px !important;
+    }
+
+    .match-card {
+      padding: 8px 10px !important;
+      margin-bottom: 8px !important;
+      border-radius: 10px !important;
+    }
+
+    .match-card-top {
+      margin-bottom: 6px !important;
+    }
+
+    .match-teams {
+      margin: 2px 0 8px 0 !important;
+      gap: 8px !important;
+    }
+
+    .team-logo {
+      width: 28px !important;
+      height: 28px !important;
+    }
+
+    .match-versus-text {
+      font-size: 12px !important;
+    }
+
+    .match-note {
+      margin-bottom: 6px !important;
+    }
+
+    .srv-btn {
+      padding: 5px 9px !important;
+      font-size: 10px !important;
+    }
+
+    /* Rapatkan menu navigasi bawah */
+    body {
+      padding-bottom: 58px !important;
+    }
+    .bottom-nav {
+      padding: 5px 2px 5px 2px !important;
+    }
+    .bnav-item svg {
+      width: 20px !important;
+      height: 20px !important;
+      margin-bottom: 2px !important;
+    }
+    .bnav-item span {
+      font-size: 9px !important;
+    }
+    
+        /* ======================================================= */
+    /* POP-UP NOTIFIKASI UPDATE APK (GAYA BLOG CHENXTV)        */
+    /* ======================================================= */
+    .update-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      animation: fadeInModal 0.25s ease-out;
+    }
+
+    .update-overlay.show { display: flex; }
+
+    .update-card {
+      background: #ffffff;
+      color: #0f172a;
+      width: 100%;
+      max-width: 340px;
+      border-radius: 16px;
+      padding: 20px 18px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      border: 1px solid #e2e8f0;
+    }
+
+    body.dark-mode .update-card {
+      background: #1e293b;
+      color: #f8fafc;
+      border-color: #334155;
+    }
+
+    .update-close-x {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: none;
+      border: none;
+      font-size: 18px;
+      font-weight: bold;
+      color: #94a3b8;
+      cursor: pointer;
+    }
+
+    .update-rocket {
+      font-size: 36px;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .update-title {
+      font-size: 15px;
+      font-weight: bold;
+      margin: 0 0 6px 0;
+    }
+
+    .update-desc {
+      font-size: 12px;
+      color: #64748b;
+      margin: 0 0 16px 0;
+      line-height: 1.4;
+    }
+
+    body.dark-mode .update-desc { color: #cbd5e1; }
+
+    .update-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-later {
+      flex: 1;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    body.dark-mode .btn-later {
+      background: #0f172a;
+      border-color: #334155;
+      color: #cbd5e1;
+    }
+
+    .btn-download-now {
+      flex: 1.3;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: none;
+      background: #ff4500;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+      cursor: pointer;
+    }
+
+    @keyframes fadeInModal {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+
+</head>
+<body>
+
+  <!-- AREA PEMUTAR STICKY -->
+  <div class="player-sticky-area">
+    <div id="tvFrameContainer" class="tv-frame-container">
+      <video id="videoPlayer" controls autoplay playsinline></video>
+      <iframe id="iframePlayer" allow="autoplay; fullscreen; encrypted-media" allowfullscreen="true" frameborder="0" src=""></iframe>
+    </div>
+
+    <div class="now-playing-bar">
+      <span id="nowPlayingTitle">▶️ Pilih tayangan di bawah</span>
+      <button class="btn-refresh" onclick="loadAllData()">↻ Refresh</button>
+    </div>
+  </div>
+
+  <!-- AREA KONTEN GAYA BLOG CHENXTV -->
+  <div class="main-container">
+    <!-- Jam Digital + Marquee -->
+    <div class="ticker-bar">
+      <div id="liveClock" class="live-clock">00:00:00 WIB</div>
+      <div class="ticker-text">
+        <marquee scrollamount="4">TV SPORTS AKAN MUNCUL 5 MENIT SEBELUM PERTANDINGAN DIMULAI • SELAMAT MENONTON BOS!</marquee>
+      </div>
+    </div>
+
+    <!-- Tab Utama: BOLA, VOLI/BASKET, SPORTS, TV BIASA -->
+    <div id="mainTabs" class="main-tabs"></div>
+
+    <!-- Dropdown Filter Liga (Muncul saat di tab olahraga) -->
+    <div id="leagueFilterBox" class="league-filter-box" style="display:none;">
+      <select id="leagueSelect" class="league-select" onchange="onLeagueChange()">
+        <option value="ALL">SEMUA LAGA</option>
+      </select>
+    </div>
+
+    <!-- Wadah Konten Dinamis -->
+    <div id="contentArea">
+      <div class="empty-msg">Memuat jadwal & saluran dari GitHub...</div>
+    </div>
+  </div>
   
+    <!-- MENU NAVIGASI BAWAH (BOTTOM B<!-- MENU NAVIGASI BAWAH DINAMIS DARI GITHUB -->
+  <nav class="bottom-nav">
+    <a id="navApk" class="bnav-item" href="#" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="M12 13v6"/><path d="m9.5 16.5 2.5 2.5 2.5-2.5"/></svg>
+      <span>Unduh<br>Apk</span>
+    </a>
 
+    <button class="bnav-item" onclick="toggleAppTheme()">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <span>Tema</span>
+    </button>
+
+    <button class="bnav-item" onclick="loadAllData()">
+      <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/></svg>
+      <span>Refresh</span>
+    </button>
+
+    <button class="bnav-item" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+      <svg viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+      <span>Top</span>
+    </button>
+
+    <a id="navWa" class="bnav-item chat-item" href="#" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>
+      <span>Chat</span>
+    </a>
+
+    <a id="navTg" class="bnav-item chat-item" href="#" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+      <span>Chat</span>
+    </a>
+
+    <a id="navFb" class="bnav-item chat-item" href="#" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="m8 13 3-3 2 2 3-3"/></svg>
+      <span>Chat</span>
+    </a>
+  </nav>
+  
+    <!-- POP-UP UPDATE VERSI APK -->
+  <div id="updateModal" class="update-overlay">
+    <div class="update-card">
+      <button class="update-close-x" onclick="closeUpdateModal()">✕</button>
+      <span class="update-rocket">🚀</span>
+      <h3 id="updateModalTitle" class="update-title">Tersedia ChenxTV.apk Terbaru!</h3>
+      <p id="updateModalDesc" class="update-desc">Silahkan unduh aplikasi versi terbaru untuk menikmati fitur & server terkini.</p>
+      <div class="update-actions">
+        <button class="btn-later" onclick="closeUpdateModal()">Nanti Saja</button>
+        <a id="updateDownloadBtn" class="btn-download-now" href="#" target="_blank">Unduh Sekarang</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // GANTI LINK DI BAWAH DENGAN LINK RAW JSON GITHUB ANDA
+    // =========================================================
+    const GITHUB_JSON_URL = "https://raw.githubusercontent.com/Chenxdayat/chenxdayat.github.io/refs/heads/chenxdayat.github.io/tv/biasa/ch.json";
+
+    const videoEl = document.getElementById('videoPlayer');
+    const iframeEl = document.getElementById('iframePlayer');
+    const titleEl = document.getElementById('nowPlayingTitle');
+    const clockEl = document.getElementById('liveClock');
+    const mainTabsEl = document.getElementById('mainTabs');
+    const leagueBoxEl = document.getElementById('leagueFilterBox');
+    const leagueSelectEl = document.getElementById('leagueSelect');
+    const contentEl = document.getElementById('contentArea');
+
+    let rawJsonData = {};
+    let activeMainTab = "BOLA";
+    let selectedLeague = "ALL";
+    let selectedTvSubCat = "Semua";
+    let currentPlayingKey = "";
+    let hlsInstance = null;
+    let shakaInstance = null;
+    let countdownTimer = null;
+
+    function getLocalTzLabel() {
+      const offsetMin = -new Date().getTimezoneOffset();
+      if (offsetMin === 420) return "WIB";
+      if (offsetMin === 480) return "WITA";
+      if (offsetMin === 540) return "WIT";
+      const sign = offsetMin >= 0 ? "+" : "-";
+      return `GMT${sign}${Math.floor(Math.abs(offsetMin) / 60)}`;
+    }
+
+    function startLiveClock() {
+      const updateClock = () => {
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        clockEl.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())} ${getLocalTzLabel()}`;
+      };
+      updateClock();
+      setInterval(updateClock, 1000);
+    }
+
+    function extractMatchTimes(match) {
+      let startMs = null;
+      let endMs = null;
+
+      if (match.channels && match.channels.length > 0) {
+        const firstUrl = match.channels[0].url || "";
+        const timeMatch = firstUrl.match(/[?&]time=([^&]+)/);
+        const endMatch = firstUrl.match(/[?&]end=([^&]+)/);
+
+        if (timeMatch && timeMatch[1]) {
+          const isoStart = timeMatch[1].includes('+') || timeMatch[1].endsWith('Z')
+            ? timeMatch[1] : timeMatch[1] + "+07:00";
+          startMs = Date.parse(isoStart);
+        }
+        if (endMatch && endMatch[1]) {
+          const isoEnd = endMatch[1].includes('+') || endMatch[1].endsWith('Z')
+            ? endMatch[1] : endMatch[1] + "+07:00";
+          endMs = Date.parse(isoEnd);
+        }
+      }
+
+      if (!startMs && match.date) {
+        const bulanMap = {
+          januari: "01", februari: "02", maret: "03", april: "04",
+          mei: "05", juni: "06", juli: "07", agustus: "08",
+          september: "09", oktober: "10", november: "11", desember: "12"
+        };
+        const m = match.date.match(/(\d{1,2})[.:](\d{2})\s*\|\s*(\d{1,2})\s+([a-zA-Z]+)\s+(\d{4})/);
+        if (m) {
+          const hh = m[1].padStart(2, '0');
+          const mm = m[2];
+          const dd = m[3].padStart(2, '0');
+          const bln = bulanMap[m[4].toLowerCase()] || "01";
+          startMs = Date.parse(`${m[5]}-${bln}-${dd}T${hh}:${mm}:00+07:00`);
+        }
+      }
+
+      if (startMs && !endMs) endMs = startMs + (135 * 60 * 1000);
+      return { startMs, endMs };
+    }
+
+    function formatLocalHeaderDate(ms, fallbackText) {
+      if (!ms || isNaN(ms)) return fallbackText || "";
+      const d = new Date(ms);
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      const tgl = d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+      return `${hh}.${mm} ${getLocalTzLabel()} | ${tgl}`;
+    }
+
+    async function resetPlayers() {
+      videoEl.classList.remove('active-player');
+      iframeEl.classList.remove('active-player');
+      videoEl.pause();
+      videoEl.removeAttribute('src');
+      iframeEl.src = "about:blank";
+      if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
+      if (shakaInstance) { await shakaInstance.destroy(); shakaInstance = null; }
+    }
+
+    async function playStream(item, title, key) {
+      await resetPlayers();
+      currentPlayingKey = key;
+      titleEl.textContent = "⏳ Memuat: " + title + "...";
+      highlightActiveButtons();
+
+      let url = (item.url || item.link || "").trim();
+      let type = (item.type || "").toLowerCase();
+      let keyId = item.keyId || item.kid || "";
+      let drmKey = item.key || "";
+
+      if (item.api && item.api.trim() !== "") {
+        try {
+          const res = await fetch(item.api.trim() + (item.api.includes('?') ? '&' : '?') + "t=" + Date.now());
+          const data = await res.json();
+          const src = data.data || data;
+          url = (src.link || src.url || src.stream || url).trim();
+          if (src.type) type = src.type.toLowerCase();
+          keyId = src.keyId || src.kid || keyId;
+          drmKey = src.key || drmKey;
+        } catch (e) {
+          titleEl.textContent = "⚠️ Gagal memuat API: " + title;
+          return;
+        }
+      }
+
+      titleEl.textContent = "▶️ " + title;
+
+      if (type === "mpd" || type === "dash" || url.includes('.mpd')) {
+        videoEl.classList.add('active-player');
+        shaka.polyfill.installAll();
+        shakaInstance = new shaka.Player(videoEl);
+        if (keyId && drmKey) {
+          shakaInstance.configure({
+            drm: { clearKeys: { [keyId.replace(/-/g, '').trim()]: drmKey.replace(/-/g, '').trim() } }
+          });
+        }
+        try { await shakaInstance.load(url); videoEl.play(); } catch (e) {}
+      } else if (type === "m3u8" || type === "hls" || url.includes('.m3u8')) {
+        videoEl.classList.add('active-player');
+        if (Hls.isSupported()) {
+          hlsInstance = new Hls();
+          hlsInstance.loadSource(url);
+          hlsInstance.attachMedia(videoEl);
+          hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => videoEl.play());
+        } else if (videoEl.canPlayType('application/vnd.apple.mpegurl')) {
+          videoEl.src = url;
+          videoEl.play();
+        }
+      } else {
+        iframeEl.classList.add('active-player');
+        iframeEl.src = url;
+      }
+    }
+
+    function highlightActiveButtons() {
+      document.querySelectorAll('.srv-btn, .tv-card').forEach(el => {
+        el.classList.toggle('active', el.dataset.key === currentPlayingKey);
+      });
+    }
+
+                // =========================================================
+    // 1. KONFIGURASI REMOTE GITHUB & POP-UP UPDATE APK
+    // =========================================================
+    const CURRENT_APP_VERSION = "1.0.0";
+
+    function closeUpdateModal() {
+      const modal = document.getElementById('updateModal');
+      if (modal) modal.classList.remove('show');
+    }
+
+    function applyRemoteConfig(cfg) {
+      if (!cfg || typeof cfg !== "object") return;
+
+      if (cfg.marquee) {
+        const mq = document.getElementById('marqueeText');
+        if (mq) mq.textContent = cfg.marquee;
+      }
+
+      const setLink = (id, url) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (url && url.trim() !== "") {
+          el.href = url.trim();
+          el.style.display = "flex";
+        } else {
+          el.style.display = "none";
+        }
+      };
+      setLink('navApk', cfg.apkUrl);
+      setLink('navWa', cfg.waUrl);
+      setLink('navTg', cfg.tgUrl);
+      setLink('navFb', cfg.fbUrl);
+
+      if (cfg.appVersion && cfg.appVersion.trim() !== CURRENT_APP_VERSION) {
+        const modalTitle = document.getElementById('updateModalTitle');
+        const modalDesc = document.getElementById('updateModalDesc');
+        const dlBtn = document.getElementById('updateDownloadBtn');
+        const modal = document.getElementById('updateModal');
+
+        if (modalTitle) modalTitle.textContent = `Tersedia ChenxTV.apk v${cfg.appVersion.trim()}!`;
+        if (modalDesc && cfg.updateNote) modalDesc.textContent = cfg.updateNote;
+        if (dlBtn && cfg.apkUrl) dlBtn.href = cfg.apkUrl.trim();
+        if (modal) modal.classList.add('show');
+      }
+    }
+
+    // =========================================================
+    // 2. TAB UTAMA & DROPDOWN LIGA
+    // =========================================================
+    function renderMainTabs() {
+      if (!rawJsonData || typeof rawJsonData !== "object" || Array.isArray(rawJsonData)) {
+        mainTabsEl.innerHTML = "";
+        return;
+      }
+
+      const tabOrder = ["BOLA", "VOLI/BASKET", "SPORTS", "TV BIASA"];
+      const availableTabs = [];
+
+      tabOrder.forEach(t => {
+        if (t === "TV BIASA" && (rawJsonData.TV || rawJsonData["TV BIASA"])) {
+          availableTabs.push("TV BIASA");
+        } else if (Array.isArray(rawJsonData[t])) {
+          availableTabs.push(t);
+        }
+      });
+
+      Object.keys(rawJsonData).forEach(k => {
+        const up = k.toUpperCase();
+        if (up !== "TV" && up !== "CONFIG" && Array.isArray(rawJsonData[k]) && !availableTabs.includes(up)) {
+          availableTabs.push(up);
+        }
+      });
+
+      if (!availableTabs.includes(activeMainTab) && availableTabs.length > 0) {
+        activeMainTab = availableTabs[0];
+      }
+
+      mainTabsEl.innerHTML = "";
+      availableTabs.forEach(tabName => {
+        const btn = document.createElement('button');
+        btn.className = 'main-tab-btn' + (tabName === activeMainTab ? ' active' : '');
+        btn.textContent = tabName;
+        btn.onclick = () => {
+          activeMainTab = tabName;
+          selectedLeague = "ALL";
+          renderMainTabs();
+          renderActiveTabContent();
+        };
+        mainTabsEl.appendChild(btn);
+      });
+    }
+
+    function onLeagueChange() {
+      selectedLeague = leagueSelectEl.value;
+      renderSportsMatches(getSportsArrayForTab(activeMainTab));
+    }
+
+    function getSportsArrayForTab(tabName) {
+      return rawJsonData[tabName] || rawJsonData[tabName.toLowerCase()] || [];
+    }
+
+    function renderActiveTabContent() {
+      if (countdownTimer) clearInterval(countdownTimer);
+
+      if (activeMainTab === "TV BIASA") {
+        leagueBoxEl.style.display = "none";
+        const tvList = rawJsonData["TV BIASA"] || rawJsonData.TV || [];
+        renderTvBiasa(tvList);
+      } else {
+        const matches = getSportsArrayForTab(activeMainTab);
+        populateLeagueDropdown(matches);
+        renderSportsMatches(matches);
+      }
+    }
+
+    function populateLeagueDropdown(matches) {
+      const leagues = [...new Set(matches.map(m => (m.league || m.liga || "LAINNYA").toUpperCase()))];
+      if (leagues.length > 0) {
+        leagueBoxEl.style.display = "block";
+        leagueSelectEl.innerHTML = `<option value="ALL">SEMUA LAGA</option>` +
+          leagues.map(l => `<option value="${l}" ${l === selectedLeague ? 'selected' : ''}>${l}</option>`).join('');
+      } else {
+        leagueBoxEl.style.display = "none";
+      }
+    }
+
+            // =========================================================
+    // 3. RENDER JADWAL PERTANDINGAN & TIMER REAL-TIME
+    // =========================================================
+    function renderSportsMatches(matches) {
+      contentEl.innerHTML = "";
+      const filtered = selectedLeague === "ALL"
+        ? matches
+        : matches.filter(m => (m.league || m.liga || "LAINNYA").toUpperCase() === selectedLeague);
+
+      if (filtered.length === 0) {
+        contentEl.innerHTML = '<div class="empty-msg">Belum ada jadwal pertandingan di kategori ini.</div>';
+        return;
+      }
+
+      let lastLeague = null;
+
+      filtered.forEach((m, mIdx) => {
+        const leagueName = (m.league || m.liga || "PERTANDINGAN").toUpperCase();
+        if (leagueName !== lastLeague) {
+          const banner = document.createElement('div');
+          banner.className = 'league-banner';
+          banner.textContent = `${leagueName} 🏆`;
+          contentEl.appendChild(banner);
+          lastLeague = leagueName;
+        }
+
+        const { startMs, endMs } = extractMatchTimes(m);
+        const formattedDate = formatLocalHeaderDate(startMs, m.date);
+
+        const card = document.createElement('div');
+        card.className = 'match-card';
+        card.dataset.start = startMs || "";
+        card.dataset.end = endMs || "";
+
+        const topDiv = document.createElement('div');
+        topDiv.className = 'match-card-top';
+        topDiv.innerHTML = `<span class="match-datetime">${formattedDate}</span><span class="badge-status badge-countdown" id="st_${mIdx}">MEMUAT...</span>`;
+        card.appendChild(topDiv);
+
+        const teamsDiv = document.createElement('div');
+        teamsDiv.className = 'match-teams';
+
+        const img1 = document.createElement('img');
+        img1.className = 'team-logo';
+        img1.src = m.logo1 || '';
+        img1.onerror = function() { this.style.display = 'none'; };
+
+        const vsDiv = document.createElement('div');
+        vsDiv.className = 'match-versus-text';
+        vsDiv.textContent = `${m.team1} - ${m.team2}`;
+
+        const img2 = document.createElement('img');
+        img2.className = 'team-logo';
+        img2.src = m.logo2 || '';
+        img2.onerror = function() { this.style.display = 'none'; };
+
+        teamsDiv.appendChild(img1);
+        teamsDiv.appendChild(vsDiv);
+        teamsDiv.appendChild(img2);
+        card.appendChild(teamsDiv);
+
+        if (m.keterangan) {
+          const noteDiv = document.createElement('div');
+          noteDiv.className = 'match-note';
+          noteDiv.textContent = m.keterangan;
+          card.appendChild(noteDiv);
+        }
+
+        if (m.channels && m.channels.length > 0) {
+          const btnRow = document.createElement('div');
+          btnRow.className = 'match-btn-row';
+          m.channels.forEach((ch, cIdx) => {
+            const k = `${activeMainTab}_${mIdx}_${cIdx}`;
+            const btn = document.createElement('button');
+            btn.className = 'srv-btn' + (k === currentPlayingKey ? ' active' : '');
+            btn.dataset.key = k;
+            btn.textContent = ch.label || `⚽ TV ${cIdx + 1}`;
+            btn.onclick = () => playStream(ch, `${m.team1} - ${m.team2} (${btn.textContent})`, k);
+            btnRow.appendChild(btn);
+          });
+          card.appendChild(btnRow);
+        }
+
+        contentEl.appendChild(card);
+      });
+
+      updateMatchTimers();
+      countdownTimer = setInterval(updateMatchTimers, 1000);
+    }
+
+    function updateMatchTimers() {
+      const now = Date.now();
+      document.querySelectorAll('.match-card').forEach((card, idx) => {
+        const startMs = parseInt(card.dataset.start, 10);
+        const endMs = parseInt(card.dataset.end, 10);
+        const badge = document.getElementById(`st_${idx}`);
+        if (!badge || !startMs) return;
+
+        if (now < startMs) {
+          const diff = startMs - now;
+          const hrs = Math.floor(diff / 3600000);
+          const mins = Math.floor((diff % 3600000) / 60000);
+          const secs = Math.floor((diff % 60000) / 1000);
+          const pad = (n) => String(n).padStart(2, '0');
+          badge.className = 'badge-status badge-countdown';
+          badge.textContent = `${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
+        } else if (now >= startMs && now <= endMs) {
+          badge.className = 'badge-status badge-live';
+          badge.textContent = '● LIVE';
+        } else {
+          badge.className = 'badge-status badge-selesai';
+          badge.textContent = 'SELESAI';
+        }
+      });
+    }
+
+    // =========================================================
+    // 4. RENDER TV BIASA, TEMA, DAN MUAT DATA GITHUB
+    // =========================================================
+    function renderTvBiasa(tvList) {
+      const activeTv = tvList.filter(ch => !ch.status || ch.status.toLowerCase() === "active");
+      const subCats = ["Semua", ...new Set(activeTv.map(ch => (ch.category || ch.kategori || "Umum").trim()))];
+
+      contentEl.innerHTML = "";
+      const subBar = document.createElement('div');
+      subBar.className = 'tv-subtabs';
+      subCats.forEach(sc => {
+        const b = document.createElement('button');
+        b.className = 'tv-subtab-btn' + (sc.toLowerCase() === selectedTvSubCat.toLowerCase() ? ' active' : '');
+        b.textContent = sc;
+        b.onclick = () => {
+          selectedTvSubCat = sc;
+          renderTvBiasa(tvList);
+        };
+        subBar.appendChild(b);
+      });
+      contentEl.appendChild(subBar);
+
+      const grid = document.createElement('div');
+      grid.className = 'channel-grid';
+      const filteredTv = selectedTvSubCat === "Semua"
+        ? activeTv
+        : activeTv.filter(ch => (ch.category || ch.kategori || "Umum").toLowerCase() === selectedTvSubCat.toLowerCase());
+
+      filteredTv.forEach((ch, idx) => {
+        const name = ch.name || ch.nama || "TV";
+        const key = "tv_" + (ch.id || idx);
+        const card = document.createElement('div');
+        card.className = 'tv-card' + (key === currentPlayingKey ? ' active' : '');
+        card.dataset.key = key;
+
+        const init = name.substring(0, 3).toUpperCase();
+        const imgHtml = ch.logo
+          ? `<img src="${ch.logo}" onerror="this.outerHTML='<div class=\\'tv-initials\\'>${init}</div>'">`
+          : `<div class="tv-initials">${init}</div>`;
+
+        card.innerHTML = `${imgHtml}<span>${name}</span>`;
+        card.onclick = () => playStream(ch, name, key);
+        grid.appendChild(card);
+      });
+
+      contentEl.appendChild(grid);
+    }
+
+    function toggleAppTheme() {
+      const isDark = document.body.classList.toggle('dark-mode');
+      localStorage.setItem('chenxtv_theme', isDark ? 'dark' : 'light');
+    }
+
+    if (localStorage.getItem('chenxtv_theme') === 'dark') {
+      document.body.classList.add('dark-mode');
+    }
+
+    function loadAllData() {
+      mainTabsEl.innerHTML = "";
+      leagueBoxEl.style.display = "none";
+      contentEl.innerHTML = '<div class="empty-msg">Memuat data dari GitHub...</div>';
+
+      fetch(GITHUB_JSON_URL + "?t=" + Date.now())
+        .then(res => {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.text();
+        })
+        .then(text => {
+          try {
+            rawJsonData = JSON.parse(text);
+          } catch (e) {
+            throw new Error("Format JSON salah ketik: " + e.message);
+          }
+
+          if (Array.isArray(rawJsonData)) {
+            rawJsonData = { TV: rawJsonData };
+          }
+
+          if (rawJsonData.CONFIG) {
+            applyRemoteConfig(rawJsonData.CONFIG);
+          }
+
+          renderMainTabs();
+          renderActiveTabContent();
+        })
+        .catch(err => {
+          contentEl.innerHTML = `<div class="empty-msg">⚠️ ${err.message}</div>`;
+        });
+    }
+
+    startLiveClock();
+    loadAllData();
+    
+            // Fungsi Tombol Tema (Simpan pilihan Dark/Light Mode otomatis)
+    function toggleAppTheme() {
+      const isDark = document.body.classList.toggle('dark-mode');
+      localStorage.setItem('chenxtv_theme', isDark ? 'dark' : 'light');
+    }
+
+    if (localStorage.getItem('chenxtv_theme') === 'dark') {
+      document.body.classList.add('dark-mode');
+    }
+  </script>
 </body>
 </html>
