@@ -1,4 +1,12 @@
 {
+  "CONFIG": {
+    "appVersion": "1.0.0",
+    "updateNote": "Perbaikan server streaming & penambahan channel olahraga terbaru!",
+    "marquee": "TV SPORTS AKAN MUNCUL 5 MENIT SEBELUM PERTANDINGAN DIMULAI • SELAMAT MENONTON BOS!",
+    "apkUrl": "https://chenxdayat.web.id",
+    "waUrl": "https://wa.me",
+    "tgUrl": "https://t.me",
+    "fbUrl": "https://m.me"
   "BOLA": [
     {
       "league": "LA LIGA",
