@@ -804,9 +804,14 @@
 
   <script>
     // =========================================================
-    // GANTI LINK DI BAWAH DENGAN LINK RAW JSON GITHUB ANDA
+    // DAFTAR SUMBER DATABASE (URUTAN 1 = UTAMA, URUTAN 2 = CADANGAN)
     // =========================================================
-    const GITHUB_JSON_URL = "https://raw.githubusercontent.com/Chenxdayat/chenxdayat.github.io/refs/heads/chenxdayat.github.io/tv/biasa/ch.json";
+    const DATA_SOURCES = [
+      // Sumber 1: GitHub Raw JSON
+      "https://www.chenxdayat.web.id/p/sportjson.html",
+      // Sumber 2: Cadangan dari Halaman Blog Anda
+      "https://raw.githubusercontent.com/Chenxdayat/chenxdayat.github.io/refs/heads/chenxdayat.github.io/tv/biasa/ch.json"
+    ];
 
     const videoEl = document.getElementById('videoPlayer');
     const iframeEl = document.getElementById('iframePlayer');
@@ -1302,8 +1307,37 @@
       renderActiveTabContent();
     }
 
-    function loadAllData() {
-      // 1. Tampilkan data cache dari HP secara INSTAN (0 detik) jika sudah pernah dibuka
+        // Helper mengambil & mengekstrak JSON baik dari file .json murni maupun dari halaman HTML blog
+    async function fetchSourceJson(url) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 6000);
+
+      try {
+        const sep = url.includes('?') ? '&' : '?';
+        const res = await fetch(url + sep + "t=" + Date.now(), { signal: controller.signal });
+        clearTimeout(timeoutId);
+
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const text = await res.text();
+
+        // Jika sumber berasal dari halaman HTML blog, ekstrak isi <script id="jsonData"> atau <script id="jsonTV">
+        if (text.trim().startsWith('<')) {
+          const doc = new DOMParser().parseFromString(text, 'text/html');
+          const scriptEl = doc.getElementById('jsonData') || doc.getElementById('jsonTV') || doc.querySelector('script[type="application/json"]');
+          if (!scriptEl) throw new Error("Tag JSON tidak ditemukan di halaman blog");
+          return JSON.parse(scriptEl.textContent.trim());
+        }
+
+        // Jika sumber berupa file .json langsung (GitHub)
+        return JSON.parse(text);
+      } catch (err) {
+        clearTimeout(timeoutId);
+        throw err;
+      }
+    }
+
+    async function loadAllData() {
+      // 1. Tampilkan cache terakhir di HP secara instan (0 detik)
       const cachedText = localStorage.getItem('chenxtv_json_cache');
       if (cachedText) {
         try {
@@ -1312,52 +1346,31 @@
       } else {
         contentEl.innerHTML = '<div class="empty-msg">Memuat jadwal & saluran...</div>';
       }
-      
-          // Fungsi Refresh Penuh: Hentikan video, kembali ke Home/Awal, scroll ke atas & muat ulang JSON
-    async function fullResetRefresh() {
-      // 1. Hentikan player & kembalikan gambar logo Chenx Dayat
-      await resetPlayers();
-      currentPlayingKey = "";
-      titleEl.textContent = "▶️ Pilih tayangan di bawah";
 
-      // 2. Kembalikan tab & filter liga ke posisi awal (Home)
-      activeMainTab = "BOLA";
-      selectedLeague = "ALL";
-      selectedTvSubCat = "Semua";
+      // 2. Coba ambil data secara berurutan dari DATA_SOURCES (GitHub -> Blog)
+      let loadedSuccess = false;
+      let lastErrorMsg = "";
 
-      // 3. Gulir layar ke paling atas & hapus cache lama agar ambil data terbaru
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      localStorage.removeItem('chenxtv_json_cache');
+      for (let i = 0; i < DATA_SOURCES.length; i++) {
+        const srcUrl = DATA_SOURCES[i].trim();
+        if (!srcUrl) continue;
 
-      // 4. Muat ulang seluruh data dari GitHub
-      loadAllData();
-    }
+        try {
+          const parsedData = await fetchSourceJson(srcUrl);
+          localStorage.setItem('chenxtv_json_cache', JSON.stringify(parsedData));
+          processAndRenderJson(parsedData);
+          loadedSuccess = true;
+          break; // Berhasil! Berhenti mencari ke cadangan berikutnya
+        } catch (err) {
+          lastErrorMsg = err.name === 'AbortError' ? 'Timeout (Koneksi Lambat)' : err.message;
+          console.warn(`Sumber #${i + 1} gagal (${lastErrorMsg}), mencoba cadangan berikutnya...`);
+        }
+      }
 
-      // 2. Ambil data terbaru dari GitHub dengan batas waktu maksimal 8 detik
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 8000);
-
-      fetch(GITHUB_JSON_URL + "?t=" + Date.now(), { signal: controller.signal })
-        .then(res => {
-          clearTimeout(timeoutId);
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          return res.text();
-        })
-        .then(text => {
-          const parsed = JSON.parse(text);
-          localStorage.setItem('chenxtv_json_cache', text);
-          processAndRenderJson(parsed);
-        })
-        .catch(err => {
-          clearTimeout(timeoutId);
-          // Jika cache sudah tampil, abaikan error jaringan agar layar tetap isi
-          if (!cachedText) {
-            const msg = err.name === 'AbortError'
-              ? 'Koneksi ke GitHub lambat (Timeout). Tekan Refresh.'
-              : err.message;
-            contentEl.innerHTML = `<div class="empty-msg">⚠️ ${msg}</div>`;
-          }
-        });
+      // 3. Jika SEMUA sumber (GitHub & Blog) gagal dan belum ada cache
+      if (!loadedSuccess && !cachedText) {
+        contentEl.innerHTML = `<div class="empty-msg">⚠️ Semua server gagal dimuat (${lastErrorMsg}). Tekan Refresh.</div>`;
+      }
     }
 
     startLiveClock();
