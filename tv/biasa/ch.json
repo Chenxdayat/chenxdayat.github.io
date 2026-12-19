@@ -96,7 +96,7 @@
       "type": "embed",
       "status": "active",
       "logo": "https://bit.ly/4fFovyq",
-      "link": "https://chenxdayatv.blogspot.com/p/indosiar.html",
+      "link": "https://www.chenxdayat.web.id/p/player1.html?ch=indosiar",
       "api": ""
     },
     {
@@ -116,7 +116,47 @@
       "type": "embed",
       "status": "active",
       "logo": "https://bit.ly/3TdCynp",
-      "link": "https://chenxdayatv.blogspot.com/p/rcti.html",
+      "link": "https://www.chenxdayat.web.id/p/player1.html?ch=rcti",
+      "api": ""
+    },
+    {
+      "id": "transtv",
+      "name": "TRANSTV",
+      "category": "nasional",
+      "type": "embed",
+      "status": "active",
+      "logo": "https://bit.ly/4yGtdVl",
+      "link": "https://www.chenxdayat.web.id/p/player1.html?ch=transtv",
+      "api": ""
+    },
+    {
+      "id": "trans7",
+      "name": "TRANS7",
+      "category": "nasional",
+      "type": "embed",
+      "status": "active",
+      "logo": "https://bit.ly/4vN1vn1",
+      "link": "https://www.chenxdayat.web.id/p/player1.html?ch=trans7",
+      "api": ""
+    },
+    {
+      "id": "mnctv",
+      "name": "MNCTV",
+      "category": "nasional",
+      "type": "embed",
+      "status": "active",
+      "logo": "https://bit.ly/4vN1vn1",
+      "link": "https://www.chenxdayat.web.id/p/player1.html?ch=mnctv",
+      "api": ""
+    },
+    {
+      "id": "tvone",
+      "name": "TVONE",
+      "category": "nasional",
+      "type": "embed",
+      "status": "active",
+      "logo": "https://bit.ly/4vN1vn1",
+      "link": "https://www.chenxdayat.web.id/p/player1.html?ch=tvone",
       "api": ""
     }
   ]
