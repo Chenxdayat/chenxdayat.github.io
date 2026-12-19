@@ -803,13 +803,10 @@
   </div>
 
   <script>
-    // =========================================================
-    // DAFTAR SUMBER DATABASE (URUTAN 1 = UTAMA, URUTAN 2 = CADANGAN)
-    // =========================================================
     const DATA_SOURCES = [
-      // Sumber 1: GitHub Raw JSON
-      "https://www.chenxdayat.web.id/p/sportjson.html",
-      // Sumber 2: Cadangan dari Halaman Blog Anda
+      // Sumber 1: Blogger JSON Feed API (Ganti domain blog Anda di bawah ini)
+      "https://www.chenxdayat.web.id/feeds/pages/default?alt=json",
+      // Sumber 2: Cadangan GitHub Raw JSON
       "https://raw.githubusercontent.com/Chenxdayat/chenxdayat.github.io/refs/heads/chenxdayat.github.io/tv/biasa/ch.json"
     ];
 
@@ -1358,10 +1355,9 @@
       renderActiveTabContent();
     }
 
-        // Helper mengambil & mengekstrak JSON baik dari file .json murni maupun dari halaman HTML blog
     async function fetchSourceJson(url) {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 6000);
+      const timeoutId = setTimeout(() => controller.abort(), 7000);
 
       try {
         const sep = url.includes('?') ? '&' : '?';
@@ -1371,7 +1367,20 @@
         if (!res.ok) throw new Error("HTTP " + res.status);
         const text = await res.text();
 
-        // Jika sumber berasal dari halaman HTML blog, ekstrak isi <script id="jsonData"> atau <script id="jsonTV">
+        // 1. Jika dari Blogger Feed API (?alt=json)
+        if (url.includes('/feeds/')) {
+          const feedObj = JSON.parse(text);
+          const entries = feedObj.feed && feedObj.feed.entry;
+          if (!entries || entries.length === 0) throw new Error("Postingan TVJSON tidak ditemukan di Blog");
+          
+          const htmlContent = entries[0].content.$t;
+          const doc = new DOMParser().parseFromString(htmlContent, 'text/html');
+          const scriptEl = doc.getElementById('jsonData') || doc.getElementById('jsonTV') || doc.querySelector('script[type="application/json"]');
+          const rawJsonText = scriptEl ? scriptEl.textContent.trim() : doc.body.textContent.trim();
+          return JSON.parse(rawJsonText);
+        }
+
+        // 2. Jika dari URL halaman HTML blog biasa
         if (text.trim().startsWith('<')) {
           const doc = new DOMParser().parseFromString(text, 'text/html');
           const scriptEl = doc.getElementById('jsonData') || doc.getElementById('jsonTV') || doc.querySelector('script[type="application/json"]');
@@ -1379,7 +1388,7 @@
           return JSON.parse(scriptEl.textContent.trim());
         }
 
-        // Jika sumber berupa file .json langsung (GitHub)
+        // 3. Jika dari GitHub Raw JSON langsung
         return JSON.parse(text);
       } catch (err) {
         clearTimeout(timeoutId);
