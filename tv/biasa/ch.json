@@ -1,0 +1,42 @@
+[
+  {
+    "nama": "INDOSIA",
+    "kategori": "Nasional",
+    "logo": "https://bit.ly/4fFovyq",
+    "url": "https://chenxdayatv.blogspot.com/p/sctv.html"
+  },
+  {
+    "nama": "SCTV",
+    "kategori": "Nasional",
+    "logo": "https://bit.ly/44WdZOj",
+    "url": "https://chenxdayatv.blogspot.com/p/indosiar.html"
+  },
+  {
+    "nama": "Indosiar",
+    "kategori": "Nasional",
+    "logo": "https://wikimedia.org",
+    "url": "https://link-stream-indosiar.mpd",
+    "keyId": "1234567890abcdef1234567890abcdef",
+    "key": "abcdef1234567890abcdef1234567890"
+  },
+  {
+    "nama": "Trans TV",
+    "kategori": "Nasional",
+    "logo": "https://wikimedia.org",
+    "url": "https://link-embed-anda.com"
+  },
+  {
+    "nama": "beIN Sports 1",
+    "kategori": "Olahraga",
+    "logo": "https://wikimedia.org",
+    "url": "https://link-stream-bein.mpd",
+    "keyId": "1234567890abcdef1234567890abcdef",
+    "key": "abcdef1234567890abcdef1234567890"
+  },
+  {
+    "nama": "CNN Indonesia",
+    "kategori": "Berita",
+    "logo": "https://wikimedia.org",
+    "url": "https://link-stream-cnn.m3u8"
+  }
+]
