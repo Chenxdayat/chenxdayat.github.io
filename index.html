@@ -804,7 +804,7 @@
 
   <script>
     const DATA_SOURCES = [
-      // Sumber 1: Blogger JSON Feed API (Ganti domain blog Anda di bawah ini)
+      // Sumber 1: Halaman /p/sportjson.html dari Blog Anda (via Blogger Pages Feed)
       "https://www.chenxdayat.web.id/feeds/pages/default?alt=sportjson",
       // Sumber 2: Cadangan GitHub Raw JSON
       "https://raw.githubusercontent.com/Chenxdayat/chenxdayat.github.io/refs/heads/chenxdayat.github.io/tv/biasa/ch.json"
@@ -1355,7 +1355,64 @@
       renderActiveTabContent();
     }
 
+        // Helper khusus membaca Blogger Feed via JSONP (Bebas blokir CORS di APK Offline!)
+    function fetchBloggerJsonp(feedUrl) {
+      return new Promise((resolve, reject) => {
+        const cbName = "bloggerCb_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+        const script = document.createElement('script');
+        const timer = setTimeout(() => {
+          cleanup();
+          reject(new Error("Timeout Blogger Feed"));
+        }, 7000);
+
+        function cleanup() {
+          clearTimeout(timer);
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+
+        window[cbName] = function(feedObj) {
+          cleanup();
+          try {
+            const entries = (feedObj.feed && feedObj.feed.entry) || [];
+            // Cari halaman yang URL-nya mengandung "sportjson" atau yang punya tag jsonData
+            let targetEntry = entries.find(e =>
+              (e.link || []).some(l => l.href && l.href.includes('sportjson'))
+            ) || entries.find(e =>
+              e.content && e.content.$t && e.content.$t.includes('jsonData')
+            );
+
+            if (!targetEntry) {
+              return reject(new Error("Halaman sportjson.html tidak ditemukan di Feed"));
+            }
+
+            const htmlContent = targetEntry.content.$t;
+            const doc = new DOMParser().parseFromString(htmlContent, 'text/html');
+            const scriptEl = doc.getElementById('jsonData') || doc.getElementById('jsonTV') || doc.querySelector('script[type="application/json"]');
+            const rawJsonText = scriptEl ? scriptEl.textContent.trim() : doc.body.textContent.trim();
+            resolve(JSON.parse(rawJsonText));
+          } catch (err) {
+            reject(err);
+          }
+        };
+
+        const sep = feedUrl.includes('?') ? '&' : '?';
+        script.src = `${feedUrl}${sep}callback=${cbName}&max-results=50&t=${Date.now()}`;
+        script.onerror = () => {
+          cleanup();
+          reject(new Error("Gagal memuat script Blogger"));
+        };
+        document.body.appendChild(script);
+      });
+    }
+
     async function fetchSourceJson(url) {
+      // 1. Jika dari Blogger Feed (JSONP anti-CORS)
+      if (url.includes('json-in-script')) {
+        return await fetchBloggerJsonp(url);
+      }
+
+      // 2. Jika dari GitHub Raw JSON langsung
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 7000);
 
@@ -1366,29 +1423,6 @@
 
         if (!res.ok) throw new Error("HTTP " + res.status);
         const text = await res.text();
-
-        // 1. Jika dari Blogger Feed API (?alt=json)
-        if (url.includes('/feeds/')) {
-          const feedObj = JSON.parse(text);
-          const entries = feedObj.feed && feedObj.feed.entry;
-          if (!entries || entries.length === 0) throw new Error("Postingan TVJSON tidak ditemukan di Blog");
-          
-          const htmlContent = entries[0].content.$t;
-          const doc = new DOMParser().parseFromString(htmlContent, 'text/html');
-          const scriptEl = doc.getElementById('jsonData') || doc.getElementById('jsonTV') || doc.querySelector('script[type="application/json"]');
-          const rawJsonText = scriptEl ? scriptEl.textContent.trim() : doc.body.textContent.trim();
-          return JSON.parse(rawJsonText);
-        }
-
-        // 2. Jika dari URL halaman HTML blog biasa
-        if (text.trim().startsWith('<')) {
-          const doc = new DOMParser().parseFromString(text, 'text/html');
-          const scriptEl = doc.getElementById('jsonData') || doc.getElementById('jsonTV') || doc.querySelector('script[type="application/json"]');
-          if (!scriptEl) throw new Error("Tag JSON tidak ditemukan di halaman blog");
-          return JSON.parse(scriptEl.textContent.trim());
-        }
-
-        // 3. Jika dari GitHub Raw JSON langsung
         return JSON.parse(text);
       } catch (err) {
         clearTimeout(timeoutId);
