@@ -1,42 +1,99 @@
-[
-  {
-    "nama": "INDOSIA",
-    "kategori": "Nasional",
-    "logo": "https://bit.ly/4fFovyq",
-    "url": "https://chenxdayatv.blogspot.com/p/sctv.html"
-  },
-  {
-    "nama": "SCTV",
-    "kategori": "Nasional",
-    "logo": "https://bit.ly/44WdZOj",
-    "url": "https://chenxdayatv.blogspot.com/p/indosiar.html"
-  },
-  {
-    "nama": "Indosiar",
-    "kategori": "Nasional",
-    "logo": "https://wikimedia.org",
-    "url": "https://link-stream-indosiar.mpd",
-    "keyId": "1234567890abcdef1234567890abcdef",
-    "key": "abcdef1234567890abcdef1234567890"
-  },
-  {
-    "nama": "Trans TV",
-    "kategori": "Nasional",
-    "logo": "https://wikimedia.org",
-    "url": "https://link-embed-anda.com"
-  },
-  {
-    "nama": "beIN Sports 1",
-    "kategori": "Olahraga",
-    "logo": "https://wikimedia.org",
-    "url": "https://link-stream-bein.mpd",
-    "keyId": "1234567890abcdef1234567890abcdef",
-    "key": "abcdef1234567890abcdef1234567890"
-  },
-  {
-    "nama": "CNN Indonesia",
-    "kategori": "Berita",
-    "logo": "https://wikimedia.org",
-    "url": "https://link-stream-cnn.m3u8"
-  }
-]
+{
+  "BOLA": [
+    {
+      "league": "LA LIGA",
+      "team1": "Valencia",
+      "team2": "Espanyol",
+      "logo1": "https://flashscore.com",
+      "logo2": "https://flashscore.com",
+      "keterangan": "",
+      "date": "22.15 | 19 Desember 2026",
+      "channels": [
+        {
+          "label": "⚽ TV 1",
+          "type": "embed",
+          "url": "https://chenxdayat.web.id"
+        },
+        {
+          "label": "⚽ TV 2",
+          "type": "embed",
+          "url": "https://chenxdayat.web.id"
+        }
+      ]
+    },
+    {
+      "league": "PREMIER LEAGUE",
+      "team1": "Arsenal",
+      "team2": "Chelsea",
+      "logo1": "https://wikimedia.org",
+      "logo2": "https://wikimedia.org",
+      "keterangan": "Server VIP Ready",
+      "date": "00.30 | 20 Desember 2026",
+      "channels": [
+        {
+          "label": "⚽ TV 1",
+          "type": "m3u8",
+          "url": "https://link-stream-anda.m3u8?time=2026-12-20T00:30:00&end=2026-12-20T02:30:00"
+        }
+      ]
+    }
+  ],
+  "VOLI/BASKET": [
+    {
+      "league": "PROLIGA / NBA",
+      "team1": "Tim A",
+      "team2": "Tim B",
+      "logo1": "https://placeholder.com",
+      "logo2": "https://placeholder.com",
+      "keterangan": "",
+      "date": "19.00 | 20 Desember 2026",
+      "channels": [
+        {
+          "label": "🏀 TV 1",
+          "type": "embed",
+          "url": "https://link-embed-voli.com"
+        }
+      ]
+    }
+  ],
+  "SPORTS": [
+    {
+      "league": "MOTOGP / F1",
+      "team1": "Main Race",
+      "team2": "Grand Prix",
+      "logo1": "https://placeholder.com",
+      "logo2": "https://placeholder.com",
+      "keterangan": "",
+      "date": "20.00 | 20 Desember 2026",
+      "channels": [
+        {
+          "label": "🏁 TV 1",
+          "type": "embed",
+          "url": "https://link-embed-gp.com"
+        }
+      ]
+    }
+  ],
+  "TV": [
+    {
+      "id": "beins",
+      "name": "BEINS N",
+      "category": "sports",
+      "type": "embed",
+      "status": "active",
+      "logo": "https://wikimedia.org",
+      "link": "https://blogspot.com",
+      "api": ""
+    },
+    {
+      "id": "sctv",
+      "name": "SCTV",
+      "category": "nasional",
+      "type": "m3u8",
+      "status": "active",
+      "logo": "https://wikimedia.org",
+      "link": "https://link-stream-sctv.m3u8",
+      "api": ""
+    }
+  ]
+}
