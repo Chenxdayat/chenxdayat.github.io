@@ -706,6 +706,78 @@
       color: #f8fafc !important;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
     }
+    
+        /* ======================================================= */
+    /* PERBESAR UKURAN TEKS AGAR LEBIH JELAS & NYAMAN DIBACA   */
+    /* ======================================================= */
+    .now-playing-bar {
+      font-size: 13px !important;
+    }
+
+    .btn-refresh {
+      font-size: 12px !important;
+      padding: 5px 10px !important;
+    }
+
+    .live-clock,
+    .ticker-text {
+      font-size: 12px !important;
+    }
+
+    .main-tab-btn {
+      font-size: 12px !important;
+      padding: 8px 12px !important;
+    }
+
+    .league-select {
+      font-size: 13px !important;
+      padding: 9px 12px !important;
+    }
+
+    .league-banner {
+      font-size: 13px !important;
+      padding: 8px 12px !important;
+    }
+
+    .match-datetime {
+      font-size: 12px !important;
+    }
+
+    .badge-status {
+      font-size: 12px !important;
+      padding: 4px 10px !important;
+    }
+
+    .team-logo {
+      width: 32px !important;
+      height: 32px !important;
+    }
+
+    .match-versus-text {
+      font-size: 14px !important;
+    }
+
+    .match-note {
+      font-size: 12px !important;
+    }
+
+    .srv-btn {
+      font-size: 12px !important;
+      padding: 6px 12px !important;
+    }
+
+    .tv-subtab-btn {
+      font-size: 12px !important;
+      padding: 7px 11px !important;
+    }
+
+    .tv-card span {
+      font-size: 11px !important;
+    }
+
+    .bnav-item span {
+      font-size: 10px !important;
+    }
   </style>
 
 </head>
@@ -804,9 +876,7 @@
 
   <script>
     const DATA_SOURCES = [
-      // Sumber 1: Halaman /p/sportjson.html dari Blog Anda
       "https://www.chenxdayat.web.id/p/sportjson.html",
-      // Sumber 2: Cadangan GitHub Raw JSON
       "https://raw.githubusercontent.com/Chenxdayat/chenxdayat.github.io/refs/heads/chenxdayat.github.io/tv/biasa/ch.json"
     ];
 
@@ -1198,7 +1268,7 @@
             const btn = document.createElement('button');
             btn.className = 'srv-btn' + (k === currentPlayingKey ? ' active' : '');
             btn.dataset.key = k;
-            btn.textContent = ch.label || `⚽ TV ${cIdx + 1}`;
+            btn.innerHTML = ch.label || `⚽ TV ${cIdx + 1}`;
             btn.onclick = () => playStream(ch, `${m.team1} - ${m.team2} (${btn.textContent})`, k);
             btnRow.appendChild(btn);
           });
@@ -1355,7 +1425,7 @@
       renderActiveTabContent();
     }
 
-        async function fetchSourceJson(url) {
+    async function fetchSourceJson(url) {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 8000);
 
@@ -1363,20 +1433,32 @@
         const sep = url.includes('?') ? '&' : '?';
         const targetUrl = url + sep + "t=" + Date.now();
 
-        // Jika URL berasal dari blog (.html / blogspot / chenxdayat.web.id)
+        // Jika URL berasal dari halaman HTML blog Anda (seperti sportjson.html)
         if (url.includes('chenxdayat.web.id') || url.includes('blogspot.com')) {
-          const proxyUrl = "https://allorigins.win" + encodeURIComponent(targetUrl);
-          const res = await fetch(proxyUrl, { signal: controller.signal });
+          let htmlText = "";
+
+          try {
+            // Cara 1: Fetch langsung persis seperti script di blog Anda
+            const directRes = await fetch(targetUrl, { signal: controller.signal });
+            if (!directRes.ok) throw new Error("Direct HTTP " + directRes.status);
+            htmlText = await directRes.text();
+          } catch (directErr) {
+            // Cara 2: Jika WebView APK memblokir CORS, otomatis ambil via proxy
+            const proxyUrl = "https://allorigins.win" + encodeURIComponent(targetUrl);
+            const proxyRes = await fetch(proxyUrl, { signal: controller.signal });
+            if (!proxyRes.ok) throw new Error("Proxy HTTP " + proxyRes.status);
+            htmlText = await proxyRes.text();
+          }
+
           clearTimeout(timeoutId);
 
-          if (!res.ok) throw new Error("Blog HTTP " + res.status);
-          const htmlText = await res.text();
+          // Ekstrak isi <script type="application/json"> persis seperti di blog Anda
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(htmlText, 'text/html');
+          const jsonScript = doc.querySelector('script[type="application/json"]');
+          if (!jsonScript) throw new Error("Tag script JSON tidak ditemukan di halaman blog");
 
-          const doc = new DOMParser().parseFromString(htmlText, 'text/html');
-          const scriptEl = doc.getElementById('jsonData') || doc.getElementById('jsonTV') || doc.querySelector('script[type="application/json"]');
-          if (!scriptEl) throw new Error("Tag <script id=\"jsonData\"> tidak ditemukan di sportjson.html");
-
-          return JSON.parse(scriptEl.textContent.trim());
+          return JSON.parse(jsonScript.textContent.trim());
         }
 
         // Jika URL berasal dari GitHub Raw JSON langsung
