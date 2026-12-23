@@ -1,5 +1,5 @@
 #EXTM3U
 #EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=929819,RESOLUTION=960x540
-https://dsgtq5sngxkde.cloudfront.net/history/512.m3u8
+http://157.15.187.3:25092/hls/56/56.m3u8
 #EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=470037,RESOLUTION=320x240
-https://dsgtq5sngxkde.cloudfront.net/history/512.m3u8
+http://157.15.187.3:25092/hls/56/56.m3u8
