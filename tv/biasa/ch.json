@@ -8,454 +8,159 @@
   "tgUrl": "tg://resolve?domain=Chenxdayat",
   "fbUrl": "https://m.me/chenx.dayat"
 },
-"BOLA": {
-    "THAILAND CUP": [
-       {
-        "team1": "Ayutthaya",
-        "team2": "Ratchaburi",
-        "logo1": "https://static.flashscore.com/res/image/data/OQS0nRBr-fcsqdDUg.png",
-        "logo2": "https://static.flashscore.com/res/image/data/vLmgPKeM-EqcBTBE3.png",
-        "status": "active",
-        "keterangan": "",
-        "date": "15.00 | 30 Desember 2026",
-        "channels": [
-          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv1&time=2026-12-30T14:55:00&end=2026-12-30T17:10:00" },
-          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv1&time=2026-12-30T14:55:00&end=2026-12-30T17:10:00" }
-         ]
-       }
-    ],
+{
+  "BOLA": {
     "LIGA AUSTRALIA": [
        {
-        "team1": "Brisbane Roar",
-        "team2": "Perth Glory",
-        "logo1": "https://static.flashscore.com/res/image/data/SUOlzyXg-2FA1XNwU.png",
-        "logo2": "https://static.flashscore.com/res/image/data/v1HTGdZA-8p3P7cak.png",
+        "team1": "Mariners",
+        "team2": "Melbourne City",
+        "logo1": "https://static.flashscore.com/res/image/data/z9b65Ff5-dju2l8x2.png",
+        "logo2": "https://static.flashscore.com/res/image/data/EwJqZUZA-bRmKmISE.png",
         "status": "active",
         "keterangan": "",
-        "date": "15.40 | 30 Desember 2026",
+        "date": "15.00 | 31 Desember 2026",
         "channels": [
-          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2026-12-30T15:35:00&end=2026-12-30T17:50:00" },
-          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv1&time=2026-12-30T15:35:00&end=2026-12-30T17:50:00" },
-          { "label": "⚽ TV 3", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=sportdigi&time=2026-12-30T15:35:00&end=2026-12-30T17:50:00" }
+          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv5&time=2026-12-31T14:55:00&end=2026-12-31T17:10:00" },
+          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv5&time=2026-12-31T14:55:00&end=2026-12-31T17:10:00" }
          ]
        }
-    ],
-    "LIGA KAMBOJA": [
-       {
-        "team1": "Svay Rieng",
-        "team2": "Crown",
-        "logo1": "https://static.flashscore.com/res/image/data/86ponJil-dGrTFHpN.png",
-        "logo2": "https://static.flashscore.com/res/image/data/tQg5vR9r-CnwIgY1c.png",
-        "status": "active",
-        "keterangan": "",
-        "date": "18.00 | 30 Desember 2026",
-        "channels": [
-          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv1&time=2026-12-30T17:55:00&end=2026-12-30T20:10:00" },
-          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv1&time=2026-12-30T17:55:00&end=2026-12-30T20:10:00" }
-         ]
-       }
-    ],
-    "LIGA THAILAND": [
-       {
-        "team1": "Buriram",
-        "team2": "Pathum United",
-        "logo1": "https://static.flashscore.com/res/image/data/KCS8nzyS-AHLMjQO5.png",
-        "logo2": "https://static.flashscore.com/res/image/data/KfeKbBYg-0pXo2qlp.png",
-        "status": "active",
-        "keterangan": "",
-        "date": "18.00 | 30 Desember 2026",
-        "channels": [
-          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv1&time=2026-12-30T17:55:00&end=2026-12-30T20:10:00" },
-          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv1&time=2026-12-30T17:55:00&end=2026-12-30T20:10:00" }
-         ]
-       },
-       {
-        "team1": "Chiangrai Utd",
-        "team2": "Port FC",
-        "logo1": "https://static.flashscore.com/res/image/data/6akZ4HdM-8Wk0ypia.png",
-        "logo2": "https://static.flashscore.com/res/image/data/OQS0nRBr-fcsqdDUg.png",
-        "status": "active",
-        "keterangan": "",
-        "date": "18.00 | 30 Desember 2026",
-        "channels": [
-          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv1&time=2026-12-30T17:55:00&end=2026-12-30T20:10:00" },
-          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv1&time=2026-12-30T17:55:00&end=2026-12-30T20:10:00" }
-         ]
-       }
-    ],
-    "LIGA MALAYSIA": [
-       {
-        "team1": "Kuching FC",
-        "team2": "Penang",
-        "logo1": "https://static.flashscore.com/res/image/data/6BusbOBr-vX1Rxbwd.png",
-        "logo2": "https://static.flashscore.com/res/image/data/xd9WQtwS-bFFGDV64.png",
-        "status": "active",
-        "keterangan": "",
-        "date": "19.15 | 30 Desember 2026",
-        "channels": [
-          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv1&time=2026-12-30T19:10:00&end=2026-12-30T21:25:00" },
-          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv1&time=2026-12-30T19:10:00&end=2026-12-30T21:25:00" }
-         ]
-       }
-    ],
-    "PREMIER LEAGUE": [
-       {
-        "team1": "Fulham",
-        "team2": "Arsenal",
-        "logo1": "https://static.flashscore.com/res/image/data/naaAVOzB-ImMEe0UF.png",
-        "logo2": "https://static.flashscore.com/res/image/data/pfchdCg5-vcNAdtF9.png",
-        "status": "active",
-        "keterangan": "",
-        "date": "02.30 | 31 Desember 2026",
-        "channels": [
-          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv19&time=2026-12-31T02:25:00&end=2026-12-31T04:40:00" },
-          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv19&time=2026-12-31T02:25:00&end=2026-12-31T04:40:00" }
-         ]
-       },
-       {
-        "team1": "Coventry",
-        "team2": "Brentford",
-        "logo1": "https://static.flashscore.com/res/image/data/hnpi9tgl-SSMx8z8I.png",
-        "logo2": "https://static.flashscore.com/res/image/data/bBj3NWfM-r9Mudk7j.png",
-        "status": "active",
-        "keterangan": "",
-        "date": "02.30 | 31 Desember 2026",
-        "channels": [
-          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv16&time=2026-12-31T02:25:00&end=2026-12-31T04:40:00" },
-          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv16&time=2026-12-31T02:25:00&end=2026-12-31T04:40:00" }
-         ]
-       },
-       {
-        "team1": "Crystal Palace",
-        "team2": "Bournemouth",
-        "logo1": "https://static.flashscore.com/res/image/data/AFNlsDzS-drybTCiH.png",
-        "logo2": "https://static.flashscore.com/res/image/data/2Pb55xWg-2XyrBA7b.png",
-        "status": "active",
-        "keterangan": "",
-        "date": "02.30 | 31 Desember 2026",
-        "channels": [
-          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv16&time=2026-12-31T02:25:00&end=2026-12-31T04:40:00" },
-          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv16&time=2026-12-31T02:25:00&end=2026-12-31T04:40:00" }
-         ]
-       },
-       {
-        "team1": "Manchester United",
-        "team2": "Sunderland",
-        "logo1": "https://static.flashscore.com/res/image/data/nwSRlyWg-h2pPXz3k.png",
-        "logo2": "https://static.flashscore.com/res/image/data/ln86XXjl-0d34NJCO.png",
-        "status": "active",
-        "keterangan": "",
-        "date": "02.30 | 31 Desember 2026",
-        "channels": [
-          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv16&time=2026-12-31T02:25:00&end=2026-12-31T04:40:00" },
-          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv16&time=2026-12-31T02:25:00&end=2026-12-31T04:40:00" }
-         ]
-       },
-       {
-        "team1": "Newcastle",
-        "team2": "Nottingham",
-        "logo1": "https://static.flashscore.com/res/image/data/rgS2eBYg-2yb2tbAr.png",
-        "logo2": "https://static.flashscore.com/res/image/data/GCLLkTzB-ImKwLTtA.png",
-        "status": "active",
-        "keterangan": "",
-        "date": "02.30 | 31 Desember 2026",
-        "channels": [
-          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv16&time=2026-12-31T02:25:00&end=2026-12-31T04:40:00" },
-          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv16&time=2026-12-31T02:25:00&end=2026-12-31T04:40:00" }
-         ]
-       },
-       {
-        "team1": "Aston Villa",
-        "team2": "Liverpool",
-        "logo1": "https://static.flashscore.com/res/image/data/QsnteKXg-jwz95gs0.png",
-        "logo2": "https://static.flashscore.com/res/image/data/Gr0cGteM-KCp4zq5F.png",
-        "status": "active",
-        "keterangan": "",
-        "date": "03.15 | 31 Desember 2026",
-        "channels": [
-          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv16&time=2026-12-31T03:10:00&end=2026-12-31T05:25:00" },
-          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv16&time=2026-12-31T03:10:00&end=2026-12-31T05:25:00" }
-         ]
-       },
-       {
-        "team1": "Ipswich",
-        "team2": "Chelsea",
-        "logo1": "https://static.flashscore.com/res/image/data/zm5vbmDa-0C98slBk.png",
-        "logo2": "https://static.flashscore.com/res/image/data/GMmvDEdM-vcRg8e0j.png",
-        "status": "active",
-        "keterangan": "",
-        "date": "03.15 | 31 Desember 2026",
-        "channels": [
-          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv16&time=2026-12-31T03:10:00&end=2026-12-31T05:25:00" },
-          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv16&time=2026-12-31T03:10:00&end=2026-12-31T05:25:00" }
-         ]
-       }
-    ],
-    "LIGA PORTUGAL": [
-       {
-        "team1": "Estoril",
-        "team2": "Alverca",
-        "logo1": "https://static.flashscore.com/res/image/data/pEIK5GfM-8GL0cHSF.png",
-        "logo2": "https://static.flashscore.com/res/image/data/GAAM0VyS-dK8Bw8LI.png",
-        "status": "active",
-        "keterangan": "",
-        "date": "03.15 | 31 Desember 2026",
-        "channels": [
-          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv14&time=2026-12-31T03:10:00&end=2026-12-31T05:25:00" },
-          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv14&time=2026-12-31T03:10:00&end=2026-12-31T05:25:00" }
-         ]
-       }
-    ],
-    "FRIENDLY": [
-       {
-        "team1": "Tigres UANL",
-        "team2": "Jaiba Brava",
-        "logo1": "https://static.flashscore.com/res/image/data/h2nbvbZA-IJnFXA9L.png",
-        "logo2": "https://static.flashscore.com/res/image/data/tWjFMril-YkPc1kEl.png",
-        "status": "active",
-        "keterangan": "",
-        "date": "04.00 | 31 Desember 2026",
-        "channels": [
-          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=ch21&time=2026-12-31T03:55:00&end=2026-12-31T06:10:00" },
-          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=ch21&time=2026-12-31T03:55:00&end=2026-12-31T06:10:00" }
-         ]
-       },
-       {
-        "team1": "Club America",
-        "team2": "Santos Laguna",
-        "logo1": "https://static.flashscore.com/res/image/data/OIErBVEa-IFA1tboe.png",
-        "logo2": "https://static.flashscore.com/res/image/data/foFgA8Cr-bmPslben.png",
-        "status": "active",
-        "keterangan": "",
-        "date": "04.00 | 31 Desember 2026",
-        "channels": [
-          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=ch21&time=2026-12-31T03:55:00&end=2026-12-31T06:10:00" },
-          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=ch21&time=2026-12-31T03:55:00&end=2026-12-31T06:10:00" }
-         ]
-       }
-    ]
   },
   
   "VOLI/BASKET": {
     "VOLI KOREA 🏐": [
        {
-        "team1": "IBK Altos W",
-        "team2": "Red Sparks W",
-        "logo1": "https://static.flashscore.com/res/image/data/GCVCfeyS-8pDUfQGg.png",
-        "logo2": "https://static.flashscore.com/res/image/data/C6oehGYg-YPeUstG1.png",
+        "team1": "Hyundai Hillstate W",
+        "team2": "Hi Pass W",
+        "logo1": "https://static.flashscore.com/res/image/data/MkA1GJXg-YJMxkMx4.png",
+        "logo2": "https://static.flashscore.com/res/image/data/2wkn81yB-WnWXnBkk.png",
         "status": "active",
         "keterangan": "",
-        "date": "17.00 | 30 Desember 2026",
+        "date": "17.00 | 31 Desember 2026",
         "channels": [
-          { "label": "🏐 TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=ch50&time=2026-12-30T16:55:00&end=2026-12-30T19:30:00" },
-          { "label": "🏐 TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=ch50&time=2026-12-30T16:55:00&end=2026-12-30T19:30:00" }
+          { "label": "🏐 TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv32&time=2026-12-31T16:55:00&end=2026-12-31T19:15:00" },
+          { "label": "🏐 TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv32&time=2026-12-31T16:55:00&end=2026-12-31T19:15:00" }
          ]
        },
        {
-        "team1": "Kepco Victorm",
-        "team2": "Busan OK",
-        "logo1": "https://static.flashscore.com/res/image/data/ARZTQChl-pAvelsv3.png",
-        "logo2": "https://static.flashscore.com/res/image/data/WtePKQDa-dl0la7nl.png",
+        "team1": "Woori Won",
+        "team2": "Skywalkers",
+        "logo1": "https://static.flashscore.com/res/image/data/SSYZv4hl-ziBQ5FjN.png",
+        "logo2": "https://static.flashscore.com/res/image/data/OYEVIRBr-4WAprEPJ.png",
         "status": "active",
         "keterangan": "",
-        "date": "17.00 | 30 Desember 2026",
+        "date": "17.00 | 31 Desember 2026",
         "channels": [
-          { "label": "🏐 TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=ch50&time=2026-12-30T16:55:00&end=2026-12-30T19:30:00" },
-          { "label": "🏐 TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=ch50&time=2026-12-30T16:55:00&end=2026-12-30T19:30:00" }
-         ]
-       }
-    ],
-    "VOLI IRAN 🏐": [
-       {
-        "team1": "Razin Polymer",
-        "team2": "Sirjan",
-        "logo1": "https://static.flashscore.com/res/image/data/KzJQufDa-jVmm5eLp.png",
-        "logo2": "https://static.flashscore.com/res/image/data/WIS5ure5-I99zFKBb.png",
-        "status": "active",
-        "keterangan": "",
-        "date": "19.30 | 30 Desember 2026",
-        "channels": [
-          { "label": "🏐 TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv44&time=2026-12-30T19:25:00&end=2026-12-30T22:00:00" },
-          { "label": "🏐 TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv44&time=2026-12-30T19:25:00&end=2026-12-30T22:00:00" }
-         ]
-       }
-    ],
-    "VOLI YUNANI 🏐": [
-       {
-        "team1": "OFI",
-        "team2": "Panathinaiko",
-        "logo1": "https://static.flashscore.com/res/image/data/I3IQBpYg-MLCa56T0.png",
-        "logo2": "https://static.flashscore.com/res/image/data/dr1ZWMil-nw3f77m3.png",
-        "status": "active",
-        "keterangan": "",
-        "date": "22.00 | 30 Desember 2026",
-        "channels": [
-          { "label": "🏐 TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv49&time=2026-12-30T21:55:00&end=2026-12-31T00:30:00" },
-          { "label": "🏐 TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv49&time=2026-12-30T21:55:00&end=2026-12-31T00:30:00" }
-         ]
-       }
-    ],
-    "VOLI POLANDIA 🏐": [
-       {
-        "team1": "Stal Nysa",
-        "team2": "Lublin",
-        "logo1": "https://static.flashscore.com/res/image/data/Yo1QfBAr-nRbQGeqg.png",
-        "logo2": "https://static.flashscore.com/res/image/data/6iJooCCa-2NIa9edE.png",
-        "status": "active",
-        "keterangan": "",
-        "date": "23.30 | 30 Desember 2026",
-        "channels": [
-          { "label": "🏐 TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv48&time=2026-12-30T23:25:00&end=2026-12-31T02:00:00" },
-          { "label": "🏐 TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv48&time=2026-12-30T23:25:00&end=2026-12-31T02:00:00" }
-         ]
-       }
-    ],
-    "VOLI COPPA ITALIA 🏐": [
-       {
-        "team1": "Perugia",
-        "team2": "Monza",
-        "logo1": "https://static.flashscore.com/res/image/data/rJmXQuwS-AypQcuRK.png",
-        "logo2": "https://static.flashscore.com/res/image/data/UusuMehl-d8K7tK65.png",
-        "status": "active",
-        "keterangan": "",
-        "date": "02.00 | 31 Desember 2026",
-        "channels": [
-          { "label": "🏐 TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv43&time=2026-12-30T01:55:00&end=2026-12-30T04:30:00" },
-          { "label": "🏐 TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv43&time=2026-12-30T01:55:00&end=2026-12-30T04:30:00" }
+          { "label": "🏐 TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv33&time=2026-12-31T16:55:00&end=2026-12-31T19:15:00" },
+          { "label": "🏐 TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv33&time=2026-12-31T16:55:00&end=2026-12-31T19:15:00" }
          ]
        }
     ],
     "VOLI LOVB USA🏐": [
        {
-        "team1": "Medison W",
-        "team2": "Austin W",
+        "team1": "Minnesota W",
+        "team2": "Salt Lake W",
+        "logo1": "https://static.flashscore.com/res/image/data/6wQBXsAr-EmB7n5uf.png",
+        "logo2": "https://static.flashscore.com/res/image/data/AXJIRYg5-INOcXJHa.png",
+        "status": "active",
+        "keterangan": "",
+        "date": "06.00 | 31 Desember 2026",
+        "channels": [
+          { "label": "🏐 TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv48&time=2026-12-31T05:55:00&end=2026-12-31T08:30:00" },
+          { "label": "🏐 TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv48&time=2026-12-31T05:55:00&end=2026-12-31T08:30:00" }
+         ]
+       },
+       {
+        "team1": "Madisom W",
+        "team2": "austin W",
         "logo1": "https://static.flashscore.com/res/image/data/6wQBXsAr-EmB7n5uf.png",
         "logo2": "https://static.flashscore.com/res/image/data/WG1T17Ea-vLHRTvC0.png",
         "status": "active",
         "keterangan": "",
         "date": "08.00 | 31 Desember 2026",
         "channels": [
-          { "label": "🏐 TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv50&time=2026-12-31T07:55:00&end=2026-12-31T10:30:00" },
-          { "label": "🏐 TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv50&time=2026-12-31T07:55:00&end=2026-12-31T10:30:00" }
+          { "label": "🏐 TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv32&time=2026-12-31T07:55:00&end=2026-12-31T10:30:00" },
+          { "label": "🏐 TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv32&time=2026-12-31T07:55:00&end=2026-12-31T10:30:00" }
          ]
        }
     ],
     "BASKET NBA 🏀": [
        {
-        "team1": "Atlanta Hawks",
-        "team2": "Chicago Bulls",
-        "logo1": "https://static.flashscore.com/res/image/data/ATU7HwyB-4bqaxRtQ.png",
-        "logo2": "https://static.flashscore.com/res/image/data/hbM8J7Ca-pbWMuxZT.png",
+        "team1": "Detroit Pistons",
+        "team2": "New Orleans",
+        "logo1": "https://static.flashscore.com/res/image/data/MoYJBde5-xrW85HXg.png",
+        "logo2": "https://static.flashscore.com/res/image/data/8zSALSil-StvCsRZ7.png",
         "status": "active",
         "keterangan": "",
-        "date": "07.00 | 30 Desember 2026",
+        "date": "07.00 | 31 Desember 2026",
         "channels": [
-          { "label": "🏀 TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=ch16&time=2026-12-20T06:55:00&end=2026-12-30T09:30:00" },
-          { "label": "🏀 TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=ch16&time=2026-12-20T06:55:00&end=2026-12-30T09:30:00" }
+          { "label": "🏀 TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv29&time=2026-12-31T06:55:00&end=2026-12-31T09:30:00" },
+          { "label": "🏀 TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv29&time=2026-12-31T06:55:00&end=2026-12-31T09:30:00" }
          ]
        },
        {
-        "team1": "Charlotte Hornets",
-        "team2": "Orlando Magic",
-        "logo1": "https://static.flashscore.com/res/image/data/4WaruFyS-ve2sWlEq.png",
-        "logo2": "https://static.flashscore.com/res/image/data/n198bwDr-l0jb3WKi.png",
+        "team1": "Toronto Raptors",
+        "team2": "Washington",
+        "logo1": "https://static.flashscore.com/res/image/data/UmPff6f5-dfaUavPf.png",
+        "logo2": "https://static.flashscore.com/res/image/data/MBIxw8f5-zNBiPbd0.png",
         "status": "active",
         "keterangan": "",
-        "date": "07.00 | 30 Desember 2026",
+        "date": "07.30 | 31 Desember 2026",
         "channels": [
-          { "label": "🏀 TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv27&time=2026-12-20T06:55:00&end=2026-12-30T09:30:00" },
-          { "label": "🏀 TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv27&time=2026-12-20T06:55:00&end=2026-12-30T09:30:00" }
+          { "label": "🏀 TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tsn1&time=2026-12-31T07:25:00&end=2026-12-31T10:00:00" },
+          { "label": "🏀 TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tsn4&time=2026-12-31T07:25:00&end=2026-12-31T10:00:00" },
+          { "label": "🏀 TV 3", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv31&time=2026-12-31T07:25:00&end=2026-12-31T10:00:00" }
          ]
        },
        {
-        "team1": "Indiana Pacers",
-        "team2": "LA Clippers",
-        "logo1": "https://static.flashscore.com/res/image/data/YyvHJVCa-OGagz1v1.png",
-        "logo2": "https://static.flashscore.com/res/image/data/riqrdljl-dhz9Qt1I.png",
+        "team1": "Chicago Bulls",
+        "team2": "Boston Celtic",
+        "logo1": "https://static.flashscore.com/res/image/data/hbM8J7Ca-pbWMuxZT.png",
+        "logo2": "https://static.flashscore.com/res/image/data/2HLnhmZg-0tHj7MWK.png",
         "status": "active",
         "keterangan": "",
-        "date": "07.00 | 30 Desember 2026",
+        "date": "08.00 | 31 Desember 2026",
         "channels": [
-          { "label": "🏀 TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv25&time=2026-12-20T06:55:00&end=2026-12-30T09:30:00" },
-          { "label": "🏀 TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv25&time=2026-12-20T06:55:00&end=2026-12-30T09:30:00" }
+          { "label": "🏀 TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv27&time=2026-12-31T07:55:00&end=2026-12-31T10:30:00" },
+          { "label": "🏀 TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv27&time=2026-12-31T07:55:00&end=2026-12-31T10:30:00" }
          ]
        },
        {
-        "team1": "Dallas Mavericks",
-        "team2": "Miami Heat",
-        "logo1": "https://static.flashscore.com/res/image/data/vB6XdCBr-CG2H5Lcq.png",
-        "logo2": "https://static.flashscore.com/res/image/data/fBzhqch5-hrxbSkzm.png",
-        "status": "active",
-        "keterangan": "",
-        "date": "08.00 | 30 Desember 2026",
-        "channels": [
-          { "label": "🏀 TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv29&time=2026-12-20T07:55:00&end=2026-12-30T10:30:00" },
-          { "label": "🏀 TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv29&time=2026-12-20T07:55:00&end=2026-12-30T10:30:00" }
-         ]
-       },
-       {
-        "team1": "Memphis Grizzlies",
-        "team2": "Antonio Spurs",
-        "logo1": "https://static.flashscore.com/res/image/data/6ie0GUzB-OGDApLpE.png",
-        "logo2": "https://static.flashscore.com/res/image/data/8f2WVCFG-SrHHDGUm.png",
-        "status": "active",
-        "keterangan": "",
-        "date": "08.00 | 30 Desember 2026",
-        "channels": [
-          { "label": "🏀 TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv31&time=2026-12-20T07:55:00&end=2026-12-30T10:30:00" },
-          { "label": "🏀 TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv31&time=2026-12-20T07:55:00&end=2026-12-30T10:30:00" }
-         ]
-       },
-       {
-        "team1": "Oklahoma City",
-        "team2": "Milwaukee Bucks",
-        "logo1": "https://static.flashscore.com/res/image/data/bFgddNh5-4zc22IQb.png",
-        "logo2": "https://static.flashscore.com/res/image/data/6Drk9lHG-xrW85HXg.png",
-        "status": "active",
-        "keterangan": "",
-        "date": "08.00 | 30 Desember 2026",
-        "channels": [
-          { "label": "🏀 TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=ch17&time=2026-12-20T07:55:00&end=2026-12-30T10:30:00" },
-          { "label": "🏀 TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=ch17&time=2026-12-20T07:55:00&end=2026-12-30T10:30:00" }
-         ]
-       },
-       {
-        "team1": "Portland",
-        "team2": "Brooklyn Nets",
-        "logo1": "https://static.flashscore.com/res/image/data/zBmCc7Wg-Sz1MOtvA.png",
-        "logo2": "https://static.flashscore.com/res/image/data/Aw70YKg5-foHVOfAt.png",
-        "status": "active",
-        "keterangan": "",
-        "date": "10.00 | 30 Desember 2026",
-        "channels": [
-          { "label": "🏀 TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv27&time=2026-12-20T09:55:00&end=2026-12-30T12:30:00" },
-          { "label": "🏀 TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv27&time=2026-12-20T09:55:00&end=2026-12-30T12:30:00" }
-         ]
-       },
-       {
-        "team1": "Sacramento Kings",
+        "team1": "Phoenix Suns",
         "team2": "Philadelphia",
-        "logo1": "https://static.flashscore.com/res/image/data/rNy30FAr-UPll9Lyj.png",
+        "logo1": "https://static.flashscore.com/res/image/data/zketXXhl-fgP08kAm.png",
         "logo2": "https://static.flashscore.com/res/image/data/rNU4bqCr-4bqaxRtQ.png",
         "status": "active",
         "keterangan": "",
-        "date": "10.00 | 30 Desember 2026",
+        "date": "09.00 | 31 Desember 2026",
         "channels": [
-          { "label": "🏀 TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv25&time=2026-12-20T09:55:00&end=2026-12-30T12:30:00" },
-          { "label": "🏀 TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv25&time=2026-12-20T09:55:00&end=2026-12-30T12:30:00" }
+          { "label": "🏀 TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv25&time=2026-12-31T08:55:00&end=2026-12-31T11:30:00" },
+          { "label": "🏀 TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv25&time=2026-12-31T08:55:00&end=2026-12-31T11:30:00" }
          ]
        },
        {
-        "team1": "LA Lakers",
+        "team1": "Utah Jazz",
+        "team2": "NY Knicks",
+        "logo1": "https://static.flashscore.com/res/image/data/rLbCcgxS-Ol1KCcM8.png",
+        "logo2": "https://static.flashscore.com/res/image/data/UBTxFpcM-I30Q0K9l.png",
+        "status": "active",
+        "keterangan": "",
+        "date": "09.00 | 31 Desember 2026",
+        "channels": [
+          { "label": "🏀 TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=ch16&time=2026-12-31T08:55:00&end=2026-12-31T11:30:00" },
+          { "label": "🏀 TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=ch16&time=2026-12-31T08:55:00&end=2026-12-31T11:30:00" }
+         ]
+       },
+       {
+        "team1": "Golden State",
         "team2": "Houston Rockets",
-        "logo1": "https://static.flashscore.com/res/image/data/06fGDMdM-6y7aqqwb.png",
+        "logo1": "https://static.flashscore.com/res/image/data/ptyTvYeM-pfzjG61O.png",
         "logo2": "https://static.flashscore.com/res/image/data/tpfZ3yeM-Q9iB8bcq.png",
         "status": "active",
         "keterangan": "",
-        "date": "10.30 | 30 Desember 2026",
+        "date": "10.00 | 31 Desember 2026",
         "channels": [
-          { "label": "🏀 TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=ch15&time=2026-12-20T10:25:00&end=2026-12-30T13:00:00" },
-          { "label": "🏀 TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv29&time=2026-12-20T10:25:00&end=2026-12-30T13:00:00" }
+          { "label": "🏀 TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv29&time=2026-12-31T09:55:00&end=2026-12-31T12:30:00" },
+          { "label": "🏀 TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv29&time=2026-12-31T09:55:00&end=2026-12-31T12:30:00" }
          ]
        }
     ]
@@ -541,8 +246,8 @@
         "keterangan": "",
         "date": "02.00 | 31 Desember 2026",
         "channels": [
-          { "label": "🎱 TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2026-12-31T01:55:00&end=2026-12-31T04:00:00" },
-          { "label": "🎱 TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt3&time=2026-12-31T01:55:00&end=2026-12-31T04:00:00" }
+          { "label": "🎱 TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2026-12-31T01:55:00&end=2026-12-31T04:30:00" },
+          { "label": "🎱 TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt3&time=2026-12-31T01:55:00&end=2026-12-31T04:30:00" }
          ]
        }
     ],
@@ -920,4 +625,4 @@
       "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tvmu"
     }
   ]
-}
+  }
