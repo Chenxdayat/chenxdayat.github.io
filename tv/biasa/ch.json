@@ -23,6 +23,7 @@
           { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv5&time=2026-12-31T14:55:00&end=2026-12-31T17:10:00" }
          ]
        }
+     ]
   },
   
   "VOLI/BASKET": {
@@ -624,4 +625,4 @@
       "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tvmu"
     }
   ]
-  }
+}
