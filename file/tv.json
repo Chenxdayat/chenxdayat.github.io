@@ -8,87 +8,61 @@
     "tgUrl": "https://t.me",
     "fbUrl": "https://m.me"
   },
-  "BOLA": [
-    {
-      "league": "LA LIGA",
-      "team1": "Valencia",
-      "team2": "Espanyol",
-      "logo1": "https://static.flashscore.com/res/image/data/Ioshoye5-MHrRLNUo.png",
-      "logo2": "https://static.flashscore.com/res/image/data/SObn7xDr-Msjm1Bq4.png",
-      "keterangan": "",
-      "date": "22.15 | 19 Desember 2026",
-      "channels": [
-        {
-          "label": "⚽ TV 1",
-          "type": "embed",
-          "url": "https://www.chenxdayat.web.id/p/player1.html?ch=ch20&time=2026-12-19T22:10:00&end=2026-12-20T00:20:00"
-        },
-        {
-          "label": "⚽ TV 2",
-          "type": "embed",
-          "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv18&time=2026-12-19T22:10:00&end=2026-12-20T00:20:00"
-        },
-        {
-          "label": "⚽ TV 3",
-          "type": "embed",
-          "url": "https://www.chenxdayat.web.id/p/player1.html?ch=ch22&time=2026-12-19T22:10:00&end=2026-12-20T00:20:00"
-        }
-      ]
-    },
-    {
-      "league": "PREMIER LEAGUE",
-      "team1": "Arsenal",
-      "team2": "Chelsea",
-      "logo1": "https://wikimedia.org",
-      "logo2": "https://wikimedia.org",
-      "keterangan": "Server VIP Ready",
-      "date": "00.30 | 20 Desember 2026",
-      "channels": [
-        {
-          "label": "⚽ TV 1",
-          "type": "m3u8",
-          "url": "https://link-stream-anda.m3u8?time=2026-12-20T00:30:00&end=2026-12-20T02:30:00"
-        }
-      ]
-    }
-  ],
+  "BOLA": {
+    "LIGA AUSTRALIA": [
+       {
+        "team1": "Mariners",
+        "team2": "Melbourne City",
+        "logo1": "https://static.flashscore.com/res/image/data/z9b65Ff5-dju2l8x2.png",
+        "logo2": "https://static.flashscore.com/res/image/data/EwJqZUZA-bRmKmISE.png",
+        "status": "active",
+        "keterangan": "",
+        "date": "15.00 | 31 Desember 2026",
+        "channels": [
+          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv5&time=2026-12-31T14:55:00&end=2026-12-31T17:10:00" },
+          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv5&time=2026-12-31T14:55:00&end=2026-12-31T17:10:00" }
+         ]
+       }
+     ]
+  },
+    
   "VOLI/BASKET": [
-    {
-      "league": "PROLIGA / NBA",
-      "team1": "Tim A",
-      "team2": "Tim B",
-      "logo1": "https://placeholder.com",
-      "logo2": "https://placeholder.com",
-      "keterangan": "",
-      "date": "19.00 | 20 Desember 2026",
-      "channels": [
-        {
-          "label": "🏀 TV 1",
-          "type": "embed",
-          "url": "https://link-embed-voli.com"
-        }
-      ]
-    }
-  ],
+    "VOLI KOREA 🏐": [
+       {
+        "team1": "Hyundai Hillstate W",
+        "team2": "Hi Pass W",
+        "logo1": "https://static.flashscore.com/res/image/data/MkA1GJXg-YJMxkMx4.png",
+        "logo2": "https://static.flashscore.com/res/image/data/2wkn81yB-WnWXnBkk.png",
+        "status": "active",
+        "keterangan": "",
+        "date": "17.00 | 31 Desember 2026",
+        "channels": [
+          { "label": "🏐 TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv32&time=2026-12-31T16:55:00&end=2026-12-31T19:15:00" },
+          { "label": "🏐 TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv32&time=2026-12-31T16:55:00&end=2026-12-31T19:15:00" }
+         ]
+       }
+    ]
+  },
+    
   "SPORTS": [
-    {
-      "league": "MOTOGP / F1",
-      "team1": "Main Race",
-      "team2": "Grand Prix",
-      "logo1": "https://placeholder.com",
-      "logo2": "https://placeholder.com",
-      "keterangan": "",
-      "date": "20.00 | 20 Desember 2026",
-      "channels": [
-        {
-          "label": "🏁 TV 1",
-          "type": "embed",
-          "url": "https://link-embed-gp.com"
-        }
-      ]
-    }
-  ],
-  "TV": [
+    "BALAPAN 🏇": [
+       {
+        "team1": "Balap",
+        "team2": "Kuda",
+        "logo1": "https://images.seeklogo.com/logo-png/28/1/horse-logo-png_seeklogo-280460.png",
+        "logo2": "https://images.seeklogo.com/logo-png/28/1/horse-logo-png_seeklogo-280460.png",
+        "status": "active",
+        "keterangan": "LIVE FROM HAYDOG",
+        "date": "18.45 | 30 Desember 2026",
+        "channels": [
+          { "label": "🏇 TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=racingtv&time=2026-12-30T18:40:00&end=2026-12-30T20:00:00" },
+          { "label": "🏇 TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=racingtv&time=2026-12-30T18:40:00&end=2026-12-30T20:00:00" }
+         ]
+       }
+    ]
+  },
+    
+  "TV BIASA": [
     {
       "id": "indosiar",
       "name": "INDOSIAR",
