@@ -19,8 +19,8 @@
         "keterangan": "",
         "date": "11.00 | 2 Januari 2027",
         "channels": [
-          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv2&time=2027-01-02T10:55:00&end=2027-01-02T12:10:00" },
-          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2027-01-02T10:55:00&end=2027-01-02T12:10:00" }
+          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv2&time=2027-01-02T10:55:00&end=2027-01-02T13:10:00" },
+          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2027-01-02T10:55:00&end=2027-01-02T13:10:00" }
          ]
        },
        {
@@ -32,7 +32,7 @@
         "keterangan": "",
         "date": "15.40 | 2 Januari 2027",
         "channels": [
-          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2027-01-02T15:35:00&end=2027-01-02T17:50:00" },
+          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv24&time=2027-01-02T15:35:00&end=2027-01-02T17:50:00" },
           { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2027-01-02T15:35:00&end=2027-01-02T17:50:00" }
          ]
        }
@@ -47,8 +47,8 @@
         "keterangan": "",
         "date": "15.30 | 2 Januari 2027",
         "channels": [
-          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2027-01-02T15:25:00&end=2027-01-02T17:40:00" },
-          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2027-01-02T15:25:00&end=2027-01-02T17:40:00" }
+          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv9&time=2027-01-02T15:25:00&end=2027-01-02T17:40:00" },
+          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv9&time=2027-01-02T15:25:00&end=2027-01-02T17:40:00" }
          ]
        },
        {
@@ -60,8 +60,8 @@
         "keterangan": "",
         "date": "16.00 | 2 Januari 2027",
         "channels": [
-          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2027-01-02T15:55:00&end=2027-01-02T18:10:00" },
-          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2027-01-02T15:55:00&end=2027-01-02T18:10:00" }
+          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv17&time=2027-01-02T15:55:00&end=2027-01-02T18:10:00" },
+          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv17&time=2027-01-02T15:55:00&end=2027-01-02T18:10:00" }
          ]
        }
     ],
@@ -75,8 +75,8 @@
         "keterangan": "",
         "date": "18.00 | 2 Januari 2027",
         "channels": [
-          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2027-01-02T17:55:00&end=2027-01-02T20:10:00" },
-          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2027-01-02T17:55:00&end=2027-01-02T20:10:00" }
+          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv22&time=2027-01-02T17:55:00&end=2027-01-02T20:10:00" },
+          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv22&time=2027-01-02T17:55:00&end=2027-01-02T20:10:00" }
          ]
        },
        {
@@ -88,8 +88,8 @@
         "keterangan": "",
         "date": "18.00 | 2 Januari 2027",
         "channels": [
-          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2027-01-02T17:55:00&end=2027-01-02T20:10:00" },
-          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2027-01-02T17:55:00&end=2027-01-02T20:10:00" }
+          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv21&time=2027-01-02T17:55:00&end=2027-01-02T20:10:00" },
+          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv21&time=2027-01-02T17:55:00&end=2027-01-02T20:10:00" }
          ]
        }
     ],
@@ -103,8 +103,8 @@
         "keterangan": "",
         "date": "18.00 | 2 Januari 2027",
         "channels": [
-          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2027-01-02T17:55:00&end=2027-01-02T20:10:00" },
-          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2027-01-02T17:55:00&end=2027-01-02T20:10:00" }
+          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv11&time=2027-01-02T17:55:00&end=2027-01-02T20:10:00" },
+          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv11&time=2027-01-02T17:55:00&end=2027-01-02T20:10:00" }
          ]
        },
        {
@@ -116,8 +116,8 @@
         "keterangan": "",
         "date": "18.00 | 2 Januari 2027",
         "channels": [
-          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2027-01-02T17:55:00&end=2027-01-02T20:10:00" },
-          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2027-01-02T17:55:00&end=2027-01-02T20:10:00" }
+          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv6&time=2027-01-02T17:55:00&end=2027-01-02T20:10:00" },
+          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv6&time=2027-01-02T17:55:00&end=2027-01-02T20:10:00" }
          ]
        },
        {
@@ -129,8 +129,8 @@
         "keterangan": "",
         "date": "18.00 | 2 Januari 2027",
         "channels": [
-          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2027-01-02T17:55:00&end=2027-01-02T20:10:00" },
-          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2027-01-02T17:55:00&end=2027-01-02T20:10:00" }
+          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv2&time=2027-01-02T17:55:00&end=2027-01-02T20:10:00" },
+          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv2&time=2027-01-02T17:55:00&end=2027-01-02T20:10:00" }
          ]
        }
     ],
@@ -144,8 +144,8 @@
         "keterangan": "",
         "date": "19.15 | 2 Januari 2027",
         "channels": [
-          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2027-01-02T19:10:00&end=2027-01-02T21:25:00" },
-          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2027-01-02T19:10:00&end=2027-01-02T21:25:00" }
+          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv12&time=2027-01-02T19:10:00&end=2027-01-02T21:25:00" },
+          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv12&time=2027-01-02T19:10:00&end=2027-01-02T21:25:00" }
          ]
        },
        {
@@ -157,8 +157,8 @@
         "keterangan": "",
         "date": "20.00 | 2 Januari 2027",
         "channels": [
-          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2027-01-02T19:55:00&end=2027-01-02T22:10:00" },
-          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2027-01-02T19:55:00&end=2027-01-02T22:10:00" }
+          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv9&time=2027-01-02T19:55:00&end=2027-01-02T22:10:00" },
+          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv9&time=2027-01-02T19:55:00&end=2027-01-02T22:10:00" }
          ]
        }
     ],
@@ -453,8 +453,8 @@
         "keterangan": "",
         "date": "20.30 | 2 Januari 2027",
         "channels": [
-          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2027-01-02T20:25:00&end=2027-01-02T22:40:00" },
-          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2027-01-02T20:25:00&end=2027-01-02T22:40:00" }
+          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv13&time=2027-01-02T20:25:00&end=2027-01-02T22:40:00" },
+          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv13&time=2027-01-02T20:25:00&end=2027-01-02T22:40:00" }
          ]
        },
        {
@@ -466,8 +466,8 @@
         "keterangan": "",
         "date": "21.55 | 2 Januari 2027",
         "channels": [
-          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2027-01-02T21:50:00&end=2027-01-03T00:05:00" },
-          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2027-01-02T21:50:00&end=2027-01-03T00:05:00" }
+          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv17&time=2027-01-02T21:50:00&end=2027-01-03T00:05:00" },
+          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv17&time=2027-01-02T21:50:00&end=2027-01-03T00:05:00" }
          ]
        },
        {
@@ -479,8 +479,8 @@
         "keterangan": "",
         "date": "23.30 | 2 Januari 2027",
         "channels": [
-          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2027-01-02T23:25:00&end=2027-01-03T01:40:00" },
-          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2027-01-02T23:25:00&end=2027-01-03T01:40:00" }
+          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv22&time=2027-01-02T23:25:00&end=2027-01-03T01:40:00" },
+          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv22&time=2027-01-02T23:25:00&end=2027-01-03T01:40:00" }
          ]
        }
     ],
@@ -494,21 +494,21 @@
         "keterangan": "",
         "date": "19.30 | 2 Januari 2027",
         "channels": [
-          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2027-01-02T19:25:00&end=2027-01-02T21:40:00" },
-          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2027-01-02T19:25:00&end=2027-01-02T21:40:00" }
+          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv28&time=2027-01-02T19:25:00&end=2027-01-02T21:40:00" },
+          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv28&time=2027-01-02T19:25:00&end=2027-01-02T21:40:00" }
          ]
        },
        {
         "team1": "Falkirk",
-        "team2": "Hibernia",
+        "team2": "Hibernian",
         "logo1": "https://static.flashscore.com/res/image/data/4UumkpdM-EVwfgUro.png",
         "logo2": "https://static.flashscore.com/res/image/data/bgb702hl-0rzlDEOC.png",
         "status": "active",
         "keterangan": "",
         "date": "22.00 | 2 Januari 2027",
         "channels": [
-          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2027-01-02T21:55:00&end=2027-01-03T00:10:00" },
-          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2027-01-02T21:55:00&end=2027-01-03T00:10:00" }
+          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=ch17&time=2027-01-02T21:55:00&end=2027-01-03T00:10:00" },
+          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=ch17&time=2027-01-02T21:55:00&end=2027-01-03T00:10:00" }
          ]
        },
        {
@@ -520,8 +520,8 @@
         "keterangan": "",
         "date": "22.00 | 2 Januari 2027",
         "channels": [
-          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2027-01-02T21:55:00&end=2027-01-03T00:10:00" },
-          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2027-01-02T21:55:00&end=2027-01-03T00:10:00" }
+          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv28&time=2027-01-02T21:55:00&end=2027-01-03T00:10:00" },
+          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv28&time=2027-01-02T21:55:00&end=2027-01-03T00:10:00" }
          ]
        },
        {
@@ -533,8 +533,49 @@
         "keterangan": "",
         "date": "22.00 | 2 Januari 2027",
         "channels": [
-          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2027-01-02T21:55:00&end=2027-01-03T00:10:00" },
-          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tnt1&time=2027-01-02T21:55:00&end=2027-01-03T00:10:00" }
+          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=ch18&time=2027-01-02T21:55:00&end=2027-01-03T00:10:00" },
+          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=ch18&time=2027-01-02T21:55:00&end=2027-01-03T00:10:00" }
+         ]
+       }
+    ],
+    "LIGA CYPRUS": [
+       {
+        "team1": "APOEL",
+        "team2": "Anorthosis",
+        "logo1": "https://static.flashscore.com/res/image/data/6eTv2lCr-dM5j1Xkq.png",
+        "logo2": "https://static.flashscore.com/res/image/data/UoEqLryB-2N4oF7eD.png",
+        "status": "active",
+        "keterangan": "",
+        "date": "22.00 | 2 Januari 2027",
+        "channels": [
+          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=ch19&time=2027-01-02T21:55:00&end=2027-01-03T00:10:00" },
+          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=ch19&time=2027-01-02T21:55:00&end=2027-01-03T00:10:00" }
+         ]
+       },
+       {
+        "team1": "Pafos",
+        "team2": "AEK Larnaca",
+        "logo1": "https://static.flashscore.com/res/image/data/WnpK7zEa-dKCdWmsU.png",
+        "logo2": "https://static.flashscore.com/res/image/data/Ot5VROHG-QF8cQNGa.png",
+        "status": "active",
+        "keterangan": "",
+        "date": "23.00 | 2 Januari 2027",
+        "channels": [
+          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=ch20&time=2027-01-02T22:55:00&end=2027-01-03T01:10:00" },
+          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=ch20&time=2027-01-02T22:55:00&end=2027-01-03T01:10:00" }
+         ]
+       },
+       {
+        "team1": "Nea Salamis",
+        "team2": "AEL Limassol",
+        "logo1": "https://static.flashscore.com/res/image/data/pbkQnrCr-lpjUYRoQ.png",
+        "logo2": "https://static.flashscore.com/res/image/data/zgcaXmf5-jZcv4JNH.png",
+        "status": "active",
+        "keterangan": "",
+        "date": "00.00 | 3 Januari 2027",
+        "channels": [
+          { "label": "⚽ TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=ch21&time=2027-01-02T23:55:00&end=2027-01-03T02:10:00" },
+          { "label": "⚽ TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=ch21&time=2027-01-02T23:55:00&end=2027-01-03T02:10:00" }
          ]
        }
     ],
@@ -579,8 +620,8 @@
         "keterangan": "",
         "date": "14.00 | 2 Januari 2027",
         "channels": [
-          { "label": "🏐 TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=ch17&time=2027-01-02T13:55:00&end=2027-01-02T16:30:00" },
-          { "label": "🏐 TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=ch17&time=2027-01-02T13:55:00&end=2027-01-02T16:30:00" }
+          { "label": "🏐 TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv47&time=2027-01-02T13:55:00&end=2027-01-02T16:30:00" },
+          { "label": "🏐 TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv47&time=2027-01-02T13:55:00&end=2027-01-02T16:30:00" }
          ]
        }
     ],
@@ -594,8 +635,8 @@
         "keterangan": "",
         "date": "15.05 | 2 Januari 2027",
         "channels": [
-          { "label": "🏐 TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=ch17&time=2027-01-02T15:00:00&end=2027-01-02T17:30:00" },
-          { "label": "🏐 TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=ch17&time=2027-01-02T15:00:00&end=2027-01-02T17:30:00" }
+          { "label": "🏐 TV 1", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv33&time=2027-01-02T15:00:00&end=2027-01-02T17:30:00" },
+          { "label": "🏐 TV 2", "url": "https://www.chenxdayat.web.id/p/player1.html?ch=tv33&time=2027-01-02T15:00:00&end=2027-01-02T17:30:00" }
          ]
        }
     ],
